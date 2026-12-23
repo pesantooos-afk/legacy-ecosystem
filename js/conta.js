@@ -7,7 +7,7 @@
   const daHash = () => mostra(location.hash === '#entrar' ? 'entrar' : 'criar');
   $$('.abas a,[data-vai]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const id = a.dataset.vai || a.hash.slice(1); history.replaceState(null, '', '#' + id); mostra(id); }));
   daHash();
-  $$('[data-olho]').forEach(b => b.addEventListener('click', () => { const i = b.previousElementSibling, v = i.type === 'password'; i.type = v ? 'text' : 'password'; b.textContent = v ? 'Esconder' : 'Mostrar'; b.setAttribute('aria-pressed', v); }));
+  $$('[data-olho]').forEach(b => b.addEventListener('click', () => { const i = b.parentNode.querySelector('input'), v = i.type === 'password'; i.type = v ? 'text' : 'password'; b.textContent = v ? 'Esconder' : 'Mostrar'; b.setAttribute('aria-pressed', v); }));
 
   const so = s => s.replace(/\D/g, '');
   const mascara = s => { let d = so(s); if (d.length > 11 && d.startsWith('55')) d = d.slice(2); d = d.slice(0, 11); return d.length < 3 ? d : `(${d.slice(0, 2)}) ` + (d.length < 7 ? d.slice(2) : d.length < 11 ? d.slice(2, 6) + '-' + d.slice(6) : d.slice(2, 7) + '-' + d.slice(7)); };
