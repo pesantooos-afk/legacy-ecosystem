@@ -46,10 +46,13 @@
     $('#p-email').textContent = usuario.email; $('#p-tel').value = mascara(perfil.telefone); $('#p-novidades').checked = perfil.novidades; mostra('painel');
   }
   // o cliente do Supabase não pode ser chamado dentro do próprio aviso de sessão
+  // quem acabou de criar a conta ou entrar volta para a página inicial, que mostra a confirmação (js/logado.js)
+  let enviou = ''; ['criar', 'entrar'].forEach(id => $('#' + id).addEventListener('submit', () => enviou = id));
+  const inicio = () => { try { if (!localStorage.getItem('nexus-conta')) return painel(); sessionStorage.setItem('nexus-recado', enviou); } catch { return painel(); } location.replace('./'); };
   db.auth.onAuthStateChange((ev, s) => setTimeout(() => {
     if (ev === 'PASSWORD_RECOVERY') { trocando = true; mostra('nova'); }
     else if (ev === 'SIGNED_OUT') daHash();
-    else if (s && !trocando && (ev === 'SIGNED_IN' || ev === 'INITIAL_SESSION') && $('#painel').hidden) painel().catch(e => aviso(texto(e), true));
+    else if (s && !trocando && (ev === 'SIGNED_IN' || ev === 'INITIAL_SESSION') && $('#painel').hidden) Promise.resolve(ev === 'SIGNED_IN' && enviou ? inicio() : painel()).catch(e => aviso(texto(e), true));
   }));
   $('#dados').addEventListener('submit', e => { e.preventDefault(); const f = e.target; if (!telOk(f.telefone)) return; ocupado(f, async () => { ou(await db.from('perfis').update({ telefone: '55' + so(f.telefone.value), novidades: f.novidades.checked }).eq('id', usuario.id)); aviso('Dados salvos.'); }); });
   $('#sair').addEventListener('click', () => db.auth.signOut());
