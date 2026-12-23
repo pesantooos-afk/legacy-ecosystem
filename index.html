@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legacy Ecosystem | Agência de marketing: sites, dashboards e mídia</title>
+<meta name="claude:search" content="Site da agência de marketing Legacy Ecosystem. Tem um globo 3D que gira com a mão, uma amostra ao vivo com o nome da marca do visitante e um montador de orçamento que abre o WhatsApp. Visual azul e preto.">
+<meta name="description" content="A Legacy Ecosystem faz desenvolvimento de sites, planilhas e dashboards e gestão de mídia. Monte seu pedido e receba o orçamento pelo WhatsApp.">
+<meta name="theme-color" content="#1D5BFF">
+<link rel="canonical" href="https://www.legacyecosystem.com.br/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Legacy Ecosystem | Agência de marketing">
+<meta property="og:description" content="Sites, dashboards e gestão de mídia. Peça seu orçamento pelo WhatsApp.">
+<meta property="og:url" content="https://www.legacyecosystem.com.br/">
+<meta property="og:image" content="https://www.legacyecosystem.com.br/img/compartilhar.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="preload" href="fontes/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>html{background:#1D5BFF}</style>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/paginas.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"Legacy Ecosystem","description":"Agência de marketing: desenvolvimento de sites, planilhas e dashboards e gestão de mídia.","url":"https://www.legacyecosystem.com.br/","telephone":"+55 11 91302-9599"}
+</script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+
+<div class="fundo" aria-hidden="true"><i id="fundo-roxo"></i><b></b></div>
+<canvas class="globo" id="globo" aria-hidden="true"></canvas>
+<canvas class="globo globo--luz" id="luzes" aria-hidden="true"></canvas>
+<span class="voo" id="voo" aria-hidden="true"></span>
+
+<header class="nav" id="nav">
+  <nav class="nav__links" aria-label="Principal">
+    <a href="#sobre">Sobre nós</a>
+    <a href="#servicos">O que fazemos</a>
+    <a href="#marca">Veja sua marca</a>
+    <a href="#avaliacoes">Avaliações</a>
+  </nav>
+  <a class="nav__marca" href="#topo">Legacy <span>Ecosystem</span></a>
+  <div class="nav__fim">
+    <a class="nav__conta" href="conta.html#entrar">Entrar</a>
+    <a class="nav__zap" data-zap href="https://wa.me/5511913029599" target="_blank" rel="noopener">WhatsApp (11) 91302-9599</a>
+    <button class="nav__menu" id="abre" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+</header>
+
+<div class="menu" id="menu" hidden>
+  <nav aria-label="Menu">
+    <a href="#sobre">Sobre nós</a>
+    <a href="#servicos">O que fazemos</a>
+    <a href="#marca">Veja sua marca</a>
+    <a href="#avaliacoes">Avaliações</a>
+    <a href="#duvidas">Dúvidas</a>
+    <a href="#orcamento">Orçamento</a>
+    <a href="conta.html">Criar conta</a>
+  </nav>
+  <a class="pilula" data-zap href="https://wa.me/5511913029599" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+</div>
+
+<main id="conteudo">
+
+<section class="hero" id="topo">
+  <span class="gigante" id="gigante" aria-hidden="true">Legacy</span>
+  <div class="hero__textos">
+    <h1 class="hero__um">
+      <span class="linha"><span>Fazemos sua marca</span></span>
+      <span class="linha"><span>aparecer para quem</span></span>
+      <span class="linha"><span>está procurando.</span></span>
+    </h1>
+    <div class="hero__dois"><p>Agência de marketing: <br>sites, dashboards e mídia.</p><a href="#avaliacoes"><span aria-hidden="true">★</span> 4,8 em 9 avaliações</a></div>
+  </div>
+  <div class="hero__acoes">
+    <a class="pilula" data-zap href="https://wa.me/5511913029599" target="_blank" rel="noopener">Pedir orçamento</a>
+    <a class="redondo" href="#marca" aria-label="Ver uma amostra com a sua marca"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v13M4.5 10.5 10 16l5.5-5.5"/></svg></a>
+  </div>
+</section>
+
+<section class="regioes" id="regioes">
+  <div class="frase frase--um" data-entra>
+    <h2><span class="linha"><span>Tem gente</span></span><span class="linha"><span>procurando.</span></span></h2>
+    <p>Cada luz do mapa é uma cidade com alguém de celular na mão, escolhendo de quem comprar.</p>
+  </div>
+  <div class="frase frase--dois" data-entra>
+    <h2><span class="linha"><span>Faça com que</span></span><span class="linha"><span>achem você.</span></span></h2>
+    <p>Site, vídeo e redes apontando para o mesmo lugar: a conversa com a sua empresa.</p>
+  </div>
+</section>
+
+<section class="marca" id="marca">
+  <div class="topo" data-entra>
+    <h2><span class="linha"><span>Escreva o nome.</span></span><span class="linha"><span>Veja no ar.</span></span></h2>
+    <p>Digite o nome do seu negócio, escolha o ramo e a cor, e navegue num mini site montado na hora.</p>
+  </div>
+
+  <div class="campo">
+    <label for="nome-marca">Nome do seu negócio</label>
+    <div class="campo__linha" id="campo-linha">
+      <span class="campo__caixa"><span class="campo__espelho" id="espelho" aria-hidden="true">Sua marca</span><input id="nome-marca" type="text" placeholder="Sua marca" maxlength="32" size="1" autocomplete="organization" autocapitalize="words" spellcheck="false"></span><span class="campo__ponto" id="ponto" aria-hidden="true"></span>
+    </div>
+  </div>
+
+  <fieldset class="ramos">
+    <legend>Seu ramo</legend>
+    <label><input type="radio" name="ramo" value="loja" checked><span>Loja</span></label>
+    <label><input type="radio" name="ramo" value="restaurante"><span>Restaurante</span></label>
+    <label><input type="radio" name="ramo" value="imobiliária"><span>Imobiliária</span></label>
+    <label><input type="radio" name="ramo" value="clínica"><span>Clínica</span></label>
+    <label><input type="radio" name="ramo" value="prestação de serviços"><span>Serviços</span></label>
+  </fieldset>
+
+  <fieldset class="cores">
+    <legend>Cor da amostra</legend>
+    <label style="--c:linear-gradient(145deg,#3570FF,#0B3BD9)"><input type="radio" name="cor" value="#3570FF|#FFFFFF|#0B3BD9" checked><span>Azul</span></label>
+    <label style="--c:linear-gradient(145deg,#D08BFF,#8F52FF)"><input type="radio" name="cor" value="#D08BFF|#0B0614|#8F52FF"><span>Roxo</span></label>
+    <label style="--c:linear-gradient(145deg,#FF8FB4,#FF4A7A)"><input type="radio" name="cor" value="#FF8FB4|#26000F|#FF4A7A"><span>Rosa</span></label>
+    <label style="--c:linear-gradient(145deg,#FFE070,#FFA51F)"><input type="radio" name="cor" value="#FFE070|#241A00|#FFA51F"><span>Amarelo</span></label>
+    <label style="--c:linear-gradient(145deg,#5BE3A8,#0FA08A)"><input type="radio" name="cor" value="#5BE3A8|#00180F|#0FA08A"><span>Verde</span></label>
+  </fieldset>
+
+  <div class="amostras" id="amostras">
+    <figure class="am am--site" id="mini-casa">
+      <div class="tela" id="mini-tela">
+        <div class="barra"><i></i><i></i><i></i><b data-slug>suamarca.com.br</b><button type="button" id="mini-fecha">Fechar</button></div>
+        <div class="ms" id="mini" data-lenis-prevent tabindex="0" role="region" aria-label="Mini site de exemplo"></div>
+      </div>
+      <figcaption>Site <button type="button" id="mini-abre">Abrir em tela cheia</button></figcaption>
+    </figure>
+    <figure class="am am--video">
+      <div class="tela mv">
+        <div class="mv__faixas" aria-hidden="true"><span data-nome>Sua marca</span><span data-nome>Sua marca</span><span data-nome>Sua marca</span><span data-nome>Sua marca</span><span data-nome>Sua marca</span></div>
+        <div class="mv__pe"><b data-arroba>@suamarca</b><span data-r="video">Olha o que acabou de chegar</span><i></i></div>
+      </div>
+      <figcaption>Vídeo curto</figcaption>
+    </figure>
+    <figure class="am am--painel">
+      <div class="tela mp">
+        <p><span data-r="painel">Pedidos por semana</span><br><b data-nome>Sua marca</b></p>
+        <div class="mp__barras" aria-hidden="true"><i style="--h:26%"></i><i style="--h:34%"></i><i style="--h:30%"></i><i style="--h:47%"></i><i style="--h:58%"></i><i style="--h:54%"></i><i style="--h:76%"></i><i style="--h:94%"></i></div>
+      </div>
+      <figcaption>Painel de resultados</figcaption>
+    </figure>
+  </div>
+  <p class="nota">O mini site funciona: clique no menu, nos itens e nos botões. É uma amostra ilustrativa, com textos e preços de exemplo. O projeto de verdade é desenhado para o seu negócio.</p>
+</section>
+
+<section class="sobre" id="sobre">
+  <div data-entra><h2><span class="linha"><span>Sobre nós</span></span></h2></div>
+  <p class="sobre__lead">A Legacy Ecosystem é uma empresa focada em organizar, estruturar e fortalecer a presença digital de negócios que buscam crescimento e profissionalismo no ambiente online. Nosso propósito é ser o elo entre empresas e uma atuação digital eficiente, clara e estratégica.</p>
+  <div class="sobre__resto">
+    <p>Atuamos por meio de três setores integrados: desenvolvimento web, desenvolvimento de planilhas e análise de dados e gestão de mídia digital, oferecendo soluções completas para empresas que desejam se posicionar melhor na web.</p>
+    <p>Mais do que entregar serviços, acreditamos em acompanhamento contínuo, proximidade com o cliente e compromisso com resultados. Trabalhamos lado a lado com cada empresa, garantindo que as soluções aplicadas realmente atendam às suas necessidades e evoluam junto com o negócio.</p>
+    <p>Na Legacy Ecosystem, organização digital não é apenas um serviço, é a base para decisões melhores, comunicação mais eficiente e crescimento sustentável.</p>
+  </div>
+</section>
+
+<section class="avaliacoes" id="avaliacoes">
+  <div class="avaliacoes__nota">
+    <h2>Quem contratou, aprovou.</h2>
+    <p class="avaliacoes__num">4,8</p>
+    <p>de 5, em 9 avaliações deixadas no nosso site, quando a agência se chamava The Nexus</p>
+  </div>
+  <div class="avaliacoes__lista">
+    <figure><blockquote>Fizeram meu site com maestria, deixaram muito moderno e ainda entregaram antes do tempo prévio.</blockquote><figcaption><b>Clinica Karreira</b><span>Site</span><span class="nota5" role="img" aria-label="5 de 5 estrelas">★★★★★<i></i></span></figcaption></figure>
+    <figure><blockquote>Parabéns à equipe Nexus! Alavancaram meu público no Instagram e trouxeram muito resultado para minha empresa, seguiremos com o serviço.</blockquote><figcaption><b>João Pedro</b><span>Mídia</span><span class="nota5" role="img" aria-label="5 de 5 estrelas">★★★★★<i></i></span></figcaption></figure>
+    <figure><blockquote>Muito bom os dashboards automáticos que criaram para mim, gostei demais.</blockquote><figcaption><b>Alexander</b><span>Dashboards</span><span class="nota5" role="img" aria-label="4 de 5 estrelas">★★★★<i>★</i></span></figcaption></figure>
+    <figure><blockquote>O atendimento e o pós-atendimento deles foi impecável, o produto entregue também foi muito bom, um trabalho digno que impulsionou as minhas vendas, foi assim um ótimo serviço, antes deles eu tinha muitos problemas na organização financeira do meu consultório e graças a eles isso mudou. Muito obrigada!!</blockquote><figcaption><b>Cuidare</b><span>Organização financeira</span><span class="nota5" role="img" aria-label="5 de 5 estrelas">★★★★★<i></i></span></figcaption></figure>
+      <details><summary>Ver as outras 5 avaliações</summary>
+    <figure><blockquote>Os flyers e vídeos que eles fizeram impulsionaram nosso marketing.</blockquote><figcaption><b>Zan Paolo</b><span>Mídia</span><span class="nota5" role="img" aria-label="5 de 5 estrelas">★★★★★<i></i></span></figcaption></figure>
+    <figure><blockquote>Muito bom o serviço de marketing deles, ajudaram muito no nosso trabalho.</blockquote><figcaption><b>Óticas New</b><span>Mídia</span><span class="nota5" role="img" aria-label="5 de 5 estrelas">★★★★★<i></i></span></figcaption></figure>
+    <figure><blockquote>Eu amei, super atencioso e o trabalho bem feito, voltarei mais vezes.</blockquote><figcaption><b>Lua</b><span class="nota5" role="img" aria-label="5 de 5 estrelas">★★★★★<i></i></span></figcaption></figure>
+    <figure><blockquote>Muito ótima a experiência que tive com vocês.</blockquote><figcaption><b>Paulos Rodrigues</b><span class="nota5" role="img" aria-label="5 de 5 estrelas">★★★★★<i></i></span></figcaption></figure>
+    <figure><blockquote>Esses serviços facilitaram a minha vida!!!</blockquote><figcaption><b>Kaline Rocha</b><span class="nota5" role="img" aria-label="5 de 5 estrelas">★★★★★<i></i></span></figcaption></figure>
+      </details>
+  </div>
+</section>
+
+<section class="servicos" id="servicos">
+  <div class="topo" data-entra>
+    <h2><span class="linha"><span>O que fazemos</span></span></h2>
+    <p>Marque o que você precisa. Sua escolha já vai escrita no pedido de orçamento.</p>
+  </div>
+  <div class="lista" id="lista" role="group" aria-label="Serviços para o orçamento">
+    <label class="item"><input type="checkbox" value="desenvolvimento de site" id="s-site" checked><span class="item__nome">Sites</span><span class="item__desc"><b>Desenvolvimento de sites</b>Sites desenvolvidos estrategicamente para vender. Foco total em transformar visitantes em clientes.</span><span class="item__marca" aria-hidden="true"></span></label>
+    <label class="item"><input type="checkbox" value="planilhas/dashboards" id="s-dados"><span class="item__nome">Dashboards</span><span class="item__desc"><b>Planilhas e dashboards</b>Transforme dados em decisões. Planilhas personalizadas e dashboards automáticos (BI).</span><span class="item__marca" aria-hidden="true"></span></label>
+    <label class="item"><input type="checkbox" value="gestão de mídia" id="s-midia"><span class="item__nome">Mídia</span><span class="item__desc"><b>Gestão de mídia</b>Criamos flyers, vídeos e stories que engajam seu público e fortalecem sua marca.</span><span class="item__marca" aria-hidden="true"></span></label>
+  </div>
+
+  <form class="pedido" id="orcamento" novalidate>
+    <div class="pedido__campos">
+      <h3>Seu pedido</h3>
+      <label for="nome-pessoa">Seu nome</label>
+      <input id="nome-pessoa" type="text" autocomplete="name" maxlength="60" placeholder="Como podemos te chamar">
+      <label for="detalhe">O que você quer resolver? <small>(opcional)</small></label>
+      <input id="detalhe" type="text" maxlength="200" placeholder="Ex.: quero vender mais pelo Instagram">
+      <p class="erro" id="erro" role="alert"></p>
+    </div>
+    <div class="pedido__envio">
+      <p class="pedido__rotulo">Mensagem que vai no WhatsApp</p>
+      <p class="balao" id="balao" aria-live="polite">Oi! Vim pelo site e quero um orçamento de desenvolvimento de site.</p>
+      <p class="pedido__nota">Nada é enviado até você tocar em enviar no WhatsApp. <a href="privacidade.html">Como cuidamos dos dados</a></p>
+      <a class="pilula pilula--sol" id="enviar" href="https://wa.me/5511913029599" target="_blank" rel="noopener">Pedir orçamento</a>
+    </div>
+  </form>
+</section>
+
+<section class="processo" id="processo">
+  <div class="topo" data-entra>
+    <h2><span class="linha"><span>Do primeiro oi</span></span><span class="linha"><span>ao resultado no ar.</span></span></h2>
+  </div>
+  <ol class="passos" id="passos">
+    <li><h3>Conversa</h3><p>Você chama no WhatsApp e conta o que vende, para quem e o que quer mudar.</p></li>
+    <li><h3>Proposta</h3><p>Você recebe o que será feito, o prazo e o valor antes de decidir.</p></li>
+    <li><h3>Criação</h3><p>Mostramos o trabalho no caminho e ajustamos junto com você.</p></li>
+    <li><h3>No ar</h3><p>Conferimos no celular e no computador, e sua marca vai para a rua.</p></li>
+  </ol>
+</section>
+
+<section class="duvidas" id="duvidas">
+  <h2>Antes de chamar</h2>
+  <div class="duvidas__lista">
+    <details open><summary>Quanto custa?</summary><p>Depende do que você precisa. Marque os serviços, mande o pedido pelo WhatsApp e respondemos com o valor do seu caso.</p></details>
+    <details><summary>Posso contratar só um serviço?</summary><p>Pode. Site, dashboards e mídia funcionam juntos ou separados.</p></details>
+    <details><summary>O que preciso ter para começar?</summary><p>O nome do negócio e o que você vende. Se tiver logo e fotos, melhor. O resto combinamos na conversa.</p></details>
+    <details><summary>Já tenho um site. Dá para melhorar?</summary><p>Mande o link no WhatsApp. Olhamos o que você tem e dizemos se vale ajustar ou refazer.</p></details>
+  </div>
+</section>
+
+<section class="relogio" id="relogio">
+  <canvas id="mapa" aria-hidden="true"></canvas>
+  <div class="relogio__texto">
+    <p class="hora"><time id="hora">00<i>:</i>00</time></p>
+    <p class="relogio__leg">é a hora aí.</p>
+    <div data-entra>
+      <h2><span class="linha"><span>E alguém está</span></span><span class="linha"><span>pesquisando agora.</span></span></h2>
+      <p>Seu site e seus vídeos continuam trabalhando depois que a loja fecha.</p>
+    </div>
+  </div>
+</section>
+
+<section class="fecho" id="fecho">
+  <p class="fecho__nome"><span id="fecho-nome">Sua marca</span><i aria-hidden="true"></i></p>
+  <div class="fecho__pe">
+    <h2>pronta para aparecer.</h2>
+    <a class="pilula pilula--noite" data-zap href="https://wa.me/5511913029599" target="_blank" rel="noopener">Pedir orçamento</a>
+  </div>
+</section>
+</main>
+
+<footer class="rodape">
+  <div class="rodape__topo">
+    <p>Orçamento pelo WhatsApp<br><a class="rodape__zap" data-zap href="https://wa.me/5511913029599" target="_blank" rel="noopener">(11) 91302-9599</a></p>
+    <nav aria-label="Rodapé">
+      <a href="#sobre">Sobre nós</a>
+      <a href="#servicos">O que fazemos</a>
+      <a href="#marca">Veja sua marca</a>
+      <a href="#processo">Como funciona</a>
+      <a href="#avaliacoes">Avaliações</a>
+      <a href="#duvidas">Dúvidas</a>
+      <a href="#topo">Voltar ao topo</a>
+    </nav>
+    <p class="rodape__c">© 2026 Legacy Ecosystem</p>
+  </div>
+<div class="rodape__legal">
+    <a href="privacidade.html">Política de privacidade</a>
+    <a href="termos.html">Termos de uso</a>
+    <button type="button" data-cookies>Cookies</button>
+    <a href="https://wa.me/5511913029599?text=Oi!%20Quero%20falar%20sobre%20os%20meus%20dados%20pessoais." target="_blank" rel="noopener">Falar sobre meus dados</a>
+    <p data-empresa="razaoSocial"></p><p data-empresa="cnpj">CNPJ <b></b></p><p data-empresa="endereco"></p><p data-empresa="email"></p>
+  </div>
+  <span class="gigante gigante--pe" id="gigante-pe" aria-hidden="true">Legacy</span>
+</footer>
+
+<dialog class="cheia" id="cheia" aria-label="Mini site em tela cheia"></dialog>
+
+<a class="flutua" id="flutua" data-zap href="https://wa.me/5511913029599" target="_blank" rel="noopener" aria-label="Pedir orçamento no WhatsApp">Orçamento</a>
+
+<script src="js/config.js" defer></script>
+<script src="js/privacidade.js" defer></script>
+<script src="js/terra.js" defer></script>
+<script src="js/lenis.min.js" defer></script>
+<script src="js/globo.js" defer></script>
+<script src="js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+/* Conta, privacidade, termos e aviso de cookies */
+.cookies{position:fixed;left:16px;bottom:16px;z-index:12;width:min(430px,calc(100vw - 32px));background:var(--creme);color:var(--carvao);border-radius:16px;padding:20px 22px;box-shadow:0 12px 50px rgb(0 0 0/.5);font-size:15px;line-height:1.45}
+.cookies a{text-decoration:underline;text-underline-offset:3px}
+.cookies :focus-visible{outline-color:var(--carvao)}
+.cookies__op{margin-top:10px}
+.cookies__op label{display:flex;justify-content:space-between;align-items:center;min-height:44px;border-top:1px solid rgb(6 10 20/.16)}
+.cookies__op em{font-style:normal;font-size:14px;color:#4A5366}
+.cookies__op input{width:22px;height:22px;accent-color:#2B64E0}
+.cookies__bt{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.cookies button{flex:1 1 auto;min-height:44px;border:1.5px solid var(--carvao);border-radius:99px;background:none;color:inherit;font:inherit;font-weight:600;padding:0 16px;cursor:pointer}
+.cookies button:hover{background:var(--carvao);color:var(--creme)}
+.rodape__legal{position:relative;z-index:2;margin:0 var(--m);padding-bottom:4vh;display:flex;flex-wrap:wrap;gap:0 24px;font-size:15px}
+.rodape__legal a,.rodape__legal button{padding:10px 0;font:inherit;color:inherit;border:0;background:none;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.rodape__legal p{padding:10px 0}
+
+.pagina header{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px var(--m)}
+.pagina header a:last-child{min-height:44px;display:flex;align-items:center;font-weight:560}
+.pagina main{padding:6vh var(--m) 12vh}
+.pagina h1{font-size:clamp(36px,5.4vw,88px);font-weight:560;font-stretch:118%;letter-spacing:-.035em;line-height:1}
+.pagina footer{padding-top:28px}
+.texto{max-width:760px}
+.texto h1+p{margin-top:20px;color:var(--creme-2)}
+.texto h2{font-size:clamp(23px,2.1vw,32px);letter-spacing:-.02em;margin:52px 0 12px;line-height:1.12}
+.texto p,.texto li{font-size:18px;line-height:1.6;margin-top:12px}
+.texto ul{padding-left:1.2em}
+.texto a{text-decoration:underline;text-underline-offset:4px}
+.texto dl{margin-top:16px}
+.texto dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:4px 24px;padding:16px 0;border-top:1px solid var(--fio)}
+.texto dt{font-weight:620}.texto dd{margin:0}
+.conta{display:grid;grid-template-columns:1fr minmax(0,480px);gap:48px clamp(40px,8vw,140px);align-items:start}
+.conta__fala p{margin-top:22px;font-size:20px;max-width:26em}
+.cartao{background:var(--creme);color:var(--carvao);border-radius:20px;padding:clamp(22px,2.6vw,38px)}
+.cartao :focus-visible{outline-color:#2B64E0}
+.cartao [hidden]{display:none!important}
+.abas{display:flex;gap:26px;margin-bottom:20px;font-size:21px;font-weight:620;font-stretch:108%;color:#5D6679}
+.abas a{min-height:44px;display:flex;align-items:center;border-bottom:3px solid transparent}
+.abas a[aria-current]{color:var(--carvao);border-color:#3B75F2}
+.cartao fieldset{border:0;padding:0}
+.cartao h2{font-size:28px;margin-bottom:12px}
+.rot{display:block;font-size:15px;font-weight:560;margin-top:18px}
+.cartao input:not([type=checkbox]){width:100%;height:52px;border:1.5px solid #98A3BA;border-radius:10px;background:#fff;color:var(--carvao);font:inherit;padding:0 14px;margin-top:6px}
+.cartao input[aria-invalid]{border-color:#B3123F}
+.senha{position:relative}
+.senha input{padding-right:96px!important}
+.senha button{position:absolute;right:6px;bottom:4px;height:44px;padding:0 10px;border:0;background:none;color:#2A51A5;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.dica{font-size:14px;color:#4A5366;margin-top:6px}
+.marca-ok{display:grid;grid-template-columns:24px 1fr;gap:12px;margin-top:18px;font-size:15px;line-height:1.4;cursor:pointer}
+.marca-ok input{width:24px;height:24px;margin:0;accent-color:#2B64E0}
+.cartao a:not(.pilula):not(.abas a){text-decoration:underline;text-underline-offset:3px}
+.cartao .pilula{width:100%;border:0;cursor:pointer;margin-top:24px;font-family:inherit;background:var(--carvao);color:var(--creme)}
+.cartao .pilula:hover{background:#173880;color:#fff}
+.cartao button:disabled,.cartao fieldset:disabled{opacity:.55}
+.liso{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;border:0;background:none;color:inherit;font:inherit;font-weight:560;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:0}
+#aviso{margin-top:18px;font-weight:560}
+#aviso:not(:empty){padding:14px 16px;border-radius:10px;background:#D4E2FF}
+#aviso.mau{background:#FFDCE5;color:#7A0829}
+#desligado{padding:14px 16px;border-radius:10px;background:#D4E2FF;margin-bottom:18px;font-size:16px}
+.acoes{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:22px;border-top:1px solid #BFC8DD;padding-top:12px}
+#confirma{margin-top:16px;padding:18px;border-radius:10px;background:#FFDCE5}
+#confirma .liso{margin-right:22px}
+@media(max-width:800px){.conta{grid-template-columns:1fr}.texto dl div{grid-template-columns:1fr}.cookies{left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom))}}
+[data-empresa][hidden]{display:none!important}
+.cartao,.cookies,.ms{color-scheme:light}
+.vista{scroll-margin-top:260px}

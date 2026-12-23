@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sua conta | Legacy Ecosystem</title>
+<meta name="claude:search" content="Crie sua conta na Legacy Ecosystem com e-mail, celular e senha, ou entre para ver, corrigir, baixar e excluir seus dados.">
+<meta name="description" content="Crie sua conta na Legacy Ecosystem com e-mail, celular e senha, ou entre para ver, corrigir, baixar e excluir seus dados.">
+<meta name="theme-color" content="#05070C">
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<style>html{background:#05070C}</style>
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/paginas.css">
+</head>
+<body class="pagina" style="--ceu:#05070C;--ceu-tinta:var(--creme)">
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<div class="fundo" aria-hidden="true"><b></b></div>
+<header><a class="nav__marca" href="index.html">Legacy <span>Ecosystem</span></a><a href="index.html">Voltar ao site</a></header>
+<main id="conteudo" class="conta">
+<div class="conta__fala">
+  <h1>Sua conta</h1>
+  <p>Fique em contato com a agência e escolha se quer receber novidades. Pedimos só e-mail, celular e senha.</p>
+  <p>Você pode corrigir, baixar ou excluir tudo quando quiser.</p>
+</div>
+<div class="cartao">
+  <p id="desligado" hidden>Esta é uma prévia. O cadastro abre no endereço oficial, www.legacyecosystem.com.br. Enquanto isso, <a href="https://wa.me/5511913029599" target="_blank" rel="noopener">fale com a gente no WhatsApp</a>.</p>
+  <nav class="abas" aria-label="Conta"><a href="#criar">Criar conta</a><a href="#entrar">Entrar</a></nav>
+  <form class="vista" id="criar" novalidate><fieldset>
+    <label class="rot">E-mail<input type="email" name="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="voce@email.com"></label>
+    <label class="rot">Celular com DDD<input type="tel" name="telefone" autocomplete="tel-national" inputmode="tel" placeholder="(11) 91234-5678"></label>
+    <div class="senha"><label class="rot">Senha<input type="password" name="senha" autocomplete="new-password" maxlength="72"></label><button type="button" data-olho aria-pressed="false">Mostrar</button></div>
+    <p class="dica">Pelo menos 8 caracteres, com letras e números.</p>
+    <label class="marca-ok"><input type="checkbox" name="termos"><span>Tenho 18 anos ou mais e aceito os <a href="termos.html" target="_blank">Termos de uso</a>.</span></label>
+    <label class="marca-ok"><input type="checkbox" name="novidades"><span>Quero receber novidades por e-mail ou WhatsApp. É opcional, e dá para cancelar na sua conta.</span></label>
+    <p class="dica">Veja como cuidamos dos seus dados na <a href="privacidade.html" target="_blank">Política de privacidade</a>.</p>
+    <button class="pilula" type="submit">Criar conta</button>
+  </fieldset></form>
+  <form class="vista" id="entrar" novalidate hidden><fieldset>
+    <label class="rot">E-mail<input type="email" name="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="voce@email.com"></label>
+    <div class="senha"><label class="rot">Senha<input type="password" name="senha" autocomplete="current-password" maxlength="72"></label><button type="button" data-olho aria-pressed="false">Mostrar</button></div>
+    <button class="pilula" type="submit">Entrar</button>
+    <button class="liso" type="button" data-vai="esqueci">Esqueci minha senha</button>
+  </fieldset></form>
+  <form class="vista" id="esqueci" novalidate hidden><fieldset>
+    <h2>Trocar a senha</h2><p>Enviamos um link para o seu e-mail.</p>
+    <label class="rot">E-mail<input type="email" name="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="voce@email.com"></label>
+    <button class="pilula" type="submit">Enviar link</button>
+    <button class="liso" type="button" data-vai="entrar">Voltar</button>
+  </fieldset></form>
+  <form class="vista" id="nova" novalidate hidden><fieldset>
+    <h2>Escolha a senha nova</h2>
+    <div class="senha"><label class="rot">Senha nova<input type="password" name="senha" autocomplete="new-password" maxlength="72"></label><button type="button" data-olho aria-pressed="false">Mostrar</button></div>
+    <p class="dica">Pelo menos 8 caracteres, com letras e números.</p>
+    <button class="pilula" type="submit">Salvar senha</button>
+  </fieldset></form>
+  <div class="vista" id="painel" hidden>
+    <h2>Seus dados</h2>
+    <form id="dados" novalidate>
+      <p>E-mail: <b id="p-email"></b></p>
+      <label class="rot">Celular com DDD<input type="tel" name="telefone" id="p-tel" autocomplete="tel-national" inputmode="tel"></label>
+      <label class="marca-ok"><input type="checkbox" name="novidades" id="p-novidades"><span>Quero receber novidades por e-mail ou WhatsApp.</span></label>
+      <button class="pilula" type="submit">Salvar</button>
+    </form>
+    <div class="acoes"><a class="liso" href="index.html#orcamento">Pedir orçamento</a><button class="liso" type="button" id="baixar">Baixar meus dados</button><button class="liso" type="button" data-vai="nova">Trocar senha</button><button class="liso" type="button" id="sair">Sair</button><button class="liso" type="button" id="excluir">Excluir conta</button></div>
+    <div id="confirma" hidden><p><b>Excluir a conta e todos os dados?</b> Não dá para desfazer.</p><button class="liso" type="button" id="exc-sim">Excluir para sempre</button><button class="liso" type="button" id="exc-nao">Manter conta</button></div>
+  </div>
+  <p id="aviso" role="status"></p>
+</div>
+</main>
+<footer>
+  <div class="rodape__legal">
+    <a href="privacidade.html">Política de privacidade</a>
+    <a href="termos.html">Termos de uso</a>
+    <button type="button" data-cookies>Cookies</button>
+    <a href="https://wa.me/5511913029599?text=Oi!%20Quero%20falar%20sobre%20os%20meus%20dados%20pessoais." target="_blank" rel="noopener">Falar sobre meus dados</a>
+    <p data-empresa="razaoSocial"></p><p data-empresa="cnpj">CNPJ <b></b></p><p data-empresa="endereco"></p><p data-empresa="email"></p>
+  </div>
+</footer>
+<script src="js/config.js"></script>
+<script src="js/privacidade.js"></script>
+<script src="js/supabase.js"></script>
+<script src="js/conta.js"></script>
+</body>
+</html>
