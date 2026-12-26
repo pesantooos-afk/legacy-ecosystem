@@ -1,0 +1,1 @@
+var e={nome:`Clínica Exemplo`,segmento:`saude`,mensagem:`Demonstração conceitual: empresa fictícia, usada para mostrar como a apresentação fica personalizada.`},t=[`identidade`,`contato`],n=`Dados fictícios, apenas para demonstração.`,r={cliente:e,diagnostico:t,diagnosticoNota:n};export{e as cliente,r as default,t as diagnostico,n as diagnosticoNota};
