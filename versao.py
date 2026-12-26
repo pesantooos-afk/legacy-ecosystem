@@ -1,7 +1,7 @@
 # Rode depois de mudar css/ ou js/: python3 versao.py
 # Põe um número (?v=) em cada arquivo, para o navegador não usar a versão antiga guardada.
 import re, hashlib
-for p in ['index.html', 'conta.html', 'privacidade.html', 'termos.html', 'previa/index.html', 'apresentacao/index.html']:
+for p in ['index.html', 'conta.html', 'privacidade.html', 'termos.html', '404.html', 'equipe.html', 'previa/index.html', 'apresentacao/index.html']:
     s = open(p, encoding='utf8').read()
     pasta = 'apresentacao/' if p.startswith('apresentacao') else ''
     def poe(m):

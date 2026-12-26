@@ -23,9 +23,10 @@
   };
   const L = { // links
     dig: ['experiencia/', ['Fazer meu diagnóstico', 'Fazer o meu diagnóstico', 'Hacer mi diagnóstico', 'Check my company']],
-    apr: ['apresentacao/#slide-11', ['Ver planos e preços', 'Ver planos e preços', 'Ver planes y precios', 'See plans and prices']],
+    apr: ['#planos', ['Ver planos e preços', 'Ver planos e preços', 'Ver planes y precios', 'See plans and prices']],
     pre: ['previa/', ['Ver prévias de sites', 'Ver pré-visualizações', 'Ver vistas previas', 'See website previews']],
     mar: ['#marca', ['Ver com a minha marca', 'Ver com a minha marca', 'Ver con mi marca', 'See it with my brand']],
+    cta: ['conta.html', ['Abrir a área do cliente', 'Abrir a área de cliente', 'Abrir el área de cliente', 'Open the client area']],
     pri: ['privacidade.html', ['Política de privacidade', 'Política de privacidade', 'Política de privacidad', 'Privacy policy']]
   };
   const RESP = {
@@ -36,6 +37,7 @@
     exemplos: { t: ['Dá para ver de três jeitos: um mini site com o nome da sua marca, prévias separadas por ramo e um diagnóstico da sua presença digital.', 'Pode ver de três formas: um mini site com o nome da sua marca, pré-visualizações por ramo e um diagnóstico da sua presença digital.', 'Puedes verlo de tres maneras: un mini sitio con el nombre de tu marca, vistas previas por sector y un diagnóstico de tu presencia digital.', 'Three ways to see it: a mini site with your brand name, previews by industry, and a check of your digital presence.'], k: ['mar', 'pre', 'dig'], c: ['escolher', 'preco'] },
     contrato: { t: ['A mensalidade começa quando o site vai ao ar e tem período mínimo de três meses. Sair antes disso tem multa, prevista no contrato. Tudo fica por escrito antes de você fechar.', 'A mensalidade começa quando o site vai para o ar e tem um período mínimo de três meses. Sair antes tem penalização, prevista no contrato. Tudo fica por escrito antes de fechar.', 'La cuota empieza cuando el sitio se publica y tiene un mínimo de tres meses. Salir antes tiene una penalización, prevista en el contrato. Todo queda por escrito antes de cerrar.', 'The monthly fee starts when the site goes live and has a three-month minimum. Leaving earlier carries a charge, set out in the contract. Everything is in writing before you commit.'], c: ['incluso', 'preco', 'pessoa'] },
     incluso: { t: ['Hospedagem, certificado SSL, manutenção técnica, suporte por WhatsApp e e-mail e as alterações do plano. Registro de domínio, verba de anúncios e produção de fotos e vídeos ficam fora, salvo acordo.', 'Alojamento, certificado SSL, manutenção técnica, suporte por WhatsApp e e-mail e as alterações do plano. Registo de domínio, verba de anúncios e produção de fotografias e vídeos ficam de fora, salvo acordo.', 'Alojamiento, certificado SSL, mantenimiento técnico, soporte por WhatsApp y correo y los cambios del plan. El registro de dominio, la inversión en anuncios y la producción de fotos y vídeos no entran, salvo acuerdo.', 'Hosting, SSL certificate, technical maintenance, WhatsApp and e-mail support and the plan’s changes. Domain registration, ad budget and photo or video production are not included, unless agreed.'], c: ['preco', 'contrato', 'pessoa'] },
+    projeto: { t: ['Na sua conta você vê a etapa do projeto, abre a prévia, aprova ou pede ajuste e troca recados com a equipe.', 'Na sua conta vê a etapa do projeto, abre a pré-visualização, aprova ou pede ajustes e troca recados com a equipa.', 'En tu cuenta ves la etapa del proyecto, abres la vista previa, apruebas o pides cambios y hablas con el equipo.', 'In your account you can see the project stage, open the preview, approve it or ask for changes, and message the team.'], k: ['cta'], c: ['processo', 'pessoa'] },
     dados: { t: ['Esta conversa fica só no seu aparelho e some quando você fecha a página. Nada é enviado para a gente, a não ser que você toque no WhatsApp.', 'Esta conversa fica só no seu aparelho e desaparece quando fecha a página. Nada nos é enviado, a não ser que toque no WhatsApp.', 'Esta conversación queda solo en tu dispositivo y desaparece al cerrar la página. No se nos envía nada, salvo que toques WhatsApp.', 'This chat stays on your device and disappears when you close the page. Nothing is sent to us unless you tap WhatsApp.'], k: ['pri'], c: ['pessoa'] },
     robo: { t: ['Sou um assistente automático, com respostas prontas da Legacy. Para algo fora do roteiro, chamo uma pessoa.', 'Sou um assistente automático, com respostas preparadas pela Legacy. Para algo fora do guião, chamo uma pessoa.', 'Soy un asistente automático, con respuestas preparadas por Legacy. Para algo fuera del guion, llamo a una persona.', 'I’m an automated assistant with ready-made answers from Legacy. For anything off script, I’ll bring in a person.'], c: ['pessoa', 'fazem', 'escolher'] },
     oi: { t: ['Oi! Me conte o que você procura, ou toque em uma das opções.', 'Olá! Conte-me o que procura, ou toque numa das opções.', '¡Hola! Cuéntame qué buscas o toca una de las opciones.', 'Hi! Tell me what you’re after, or tap an option.'], c: ['escolher', 'fazem', 'preco', 'exemplos'] },
@@ -47,6 +49,7 @@
     ['robo', /\b(robo|bot|ia|ai|inteligencia artificial|artificial intelligence)\b|voce e (uma pessoa|humano)|are you (human|real)|eres (una persona|humano)/],
     ['dados', /privacidad|privacy|lgpd|gdpr|meus dados|os meus dados|mis datos|my data/],
     ['apelido', /apelido|alcunha|apodo|nickname|me cham[ae]|meu nome|mi nombre|my name|llamame|call me/],
+    ['projeto', /meu projeto|minha conta|area do cliente|acompanh|andamento|mi proyecto|mi cuenta|my project|my account|progress/],
     ['escolher', /escolh|qual (plano|o melhor)|indica|recomend|eleg|que plan|which plan|choose|recommend/],
     ['prazo', /prazo|demora|quanto tempo|quantos dias|rapido|urgente|plazo|tarda|cuanto tiempo|how long|deadline|turnaround/],
     ['contrato', /contrat|multa|cancel|fideli|permanencia|penaliza|minimum|desist/],
@@ -98,7 +101,7 @@
     setTimeout(() => {
       p.classList.remove('as-pensa'); p.textContent = ''; p.append(el('p', '', t));
       if (o.f) { const u = el('ul'); o.f().forEach(i => u.append(el('li', '', i))); p.append(u); }
-      const ks = (o.k || []).map(k => { const a = el('a', 'as-link', x(L[k][1])); a.href = L[k][0]; if (L[k][0][0] === '#') a.addEventListener('click', ev => { ev.preventDefault(); fecha(); const n = document.querySelector('.nav__links a[href="' + L[k][0] + '"]'); if (n) n.click(); }); return a; });
+      const ks = (o.k || []).map(k => { const a = el('a', 'as-link', x(L[k][1])); a.href = L[k][0]; if (L[k][0][0] === '#') a.addEventListener('click', ev => { ev.preventDefault(); fecha(); const n = document.querySelector('.menu a[href="' + L[k][0] + '"]'); if (n) n.click(); }); return a; });
       if (o.z) ks.push(zap(o.z)); ks.forEach(a => p.append(a));
       if (meu === vez && o.op) { const d = el('div', 'as-op'); o.op.forEach(([txt, faz]) => { const b = el('button', '', txt); b.type = 'button'; b.addEventListener('click', () => { eu(txt); faz(); }); d.append(b); }); log.append(d); }
       desce();
@@ -125,6 +128,6 @@
   cx.querySelector('.as-x').addEventListener('click', () => { fecha(); bt.focus(); });
   cx.addEventListener('keydown', e => { if (e.key === 'Escape') { fecha(); bt.focus(); } });
   addEventListener('idioma', () => { rotulos(); if (log.children.length) comeca(); });
-  document.addEventListener('click', e => { if (e.target.closest('[data-assistente]')) { e.preventDefault(); abre(); } });
+  document.addEventListener('click', e => { const b = e.target.closest('[data-assistente]'); if (b) { e.preventDefault(); const k = b.dataset.assistente; if (k && log.children.length) { eu(x(B[k])); } abre(); if (k) setTimeout(() => vai(k), log.children.length > 1 ? 0 : 700); } });
   rotulos();
 })();

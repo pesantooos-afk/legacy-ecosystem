@@ -292,8 +292,6 @@ details[open]>summary::after{rotate:225deg}
 .rodape nav{row-gap:4px}
 .gigante--pe{text-align:center;margin-bottom:-.2em}
 
-.flutua{position:fixed;right:16px;bottom:16px;z-index:8;display:none;align-items:center;min-height:50px;padding:0 22px;border-radius:99px;background:var(--creme);color:var(--carvao);font-weight:600;font-size:15px;box-shadow:0 6px 24px rgb(0 0 0/.35);translate:0 90px;visibility:hidden;transition:translate .5s var(--sai),visibility .5s}
-.flutua.on{translate:0 0;visibility:visible}
 
 /* Entrada do texto, uma vez só */
 .js [data-entra] .linha>span,.js .hero__um .linha>span{translate:0 125%;transition:translate .9s var(--sai)}
@@ -350,8 +348,7 @@ details[open]>summary::after{rotate:225deg}
   .fecho{padding:16vh var(--m) 10vh}
   .rodape__topo{grid-template-columns:1fr}
   .rodape nav{display:grid;grid-template-columns:1fr 1fr}
-  .flutua{display:flex}
-}
+  }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .js .linha>span{translate:0 0!important}

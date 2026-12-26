@@ -1,0 +1,41 @@
+/* Acompanhamento de projetos (conta.html e equipe.html) */
+body:not(.dentro) .so-dentro,.dentro .so-fora{display:none}
+.projeto{margin-top:20px;padding:20px;border-radius:16px;background:#fff;border:1px solid #D5DDEC}
+.projeto h3{font-size:22px;font-weight:640;font-stretch:108%;letter-spacing:-.015em;line-height:1.2;overflow-wrap:anywhere}
+.projeto h4{font-size:15px;font-weight:620;margin:24px 0 4px}
+.etapas{list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,1fr);margin:20px 0 14px;font-size:13px;line-height:1.2;text-align:center;color:#5D6679}
+.etapas li{position:relative;padding-top:26px}
+.etapas li::before{content:"";position:absolute;top:2px;left:50%;width:16px;height:16px;margin-left:-8px;box-sizing:border-box;border-radius:50%;background:#fff;border:2px solid #A9B5CC;z-index:1}
+.etapas li+li::after{content:"";position:absolute;top:9px;right:50%;width:100%;height:2px;background:#CBD4E5}
+.etapas .feita::before,.etapas .atual::before{background:#1D5BFF;border-color:#1D5BFF}
+.etapas .atual::before{box-shadow:0 0 0 5px #1D5BFF33}
+.etapas .feita+li::after{background:#1D5BFF!important}
+.etapas .atual{color:var(--carvao);font-weight:660}.etapas .feita{color:#28334A}
+.agora{font-weight:600;font-size:17px}.resumo,.previsao{margin-top:8px;overflow-wrap:anywhere;white-space:pre-line}
+.projeto__bts,.projeto__dois{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px}
+.projeto .pilula{margin-top:16px}
+.projeto__dois .pilula{width:auto;flex:1 1 180px;background:#1D5BFF;color:#fff}
+.recado-novo{margin-top:20px;border-top:1px solid #DDE4F2}
+.cartao textarea{display:block;width:100%;margin-top:6px;border:1.5px solid #98A3BA;border-radius:10px;background:#fff;color:var(--carvao);font:inherit;padding:12px 14px;resize:vertical}
+.historico{list-style:none;padding:0;margin-top:8px;display:flex;flex-direction:column;gap:8px;max-height:420px;overflow-y:auto}
+.historico li{max-width:88%;padding:10px 14px;border-radius:14px;background:#EAF0FB;overflow-wrap:anywhere}
+.historico p{white-space:pre-line;line-height:1.4}.historico small{display:block;margin-top:3px;font-size:13px;color:#55617A}
+.historico .t-etapa{max-width:none;background:none;padding:4px 0;font-weight:600}.historico .t-etapa small{font-weight:400}
+.historico .t-aprovado{background:#D3F3E1}.historico .t-ajuste{background:#FFEFC9}
+.projeto--vazio .etapas{opacity:.65;margin-top:4px}
+.meus{margin-top:24px;border-top:1px solid #BFC8DD}
+.meus summary,.mesa__p summary{min-height:60px;border:0;font-size:19px;font-weight:640}
+#p-equipe .pilula{margin-top:12px;background:#1D5BFF;color:#fff}
+/* equipe */
+.mesa{max-width:1180px;margin-inline:auto;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:start}
+.mesa__p summary small{display:block;font-size:14px;font-weight:460;color:#55617A;margin-top:2px}.mesa__p summary span{flex:1;overflow-wrap:anywhere}
+.mesa__p summary em{font-style:normal;font-size:13px;font-weight:640;padding:6px 11px;border-radius:99px;background:#FFE3A1;color:#3A2900}
+.mesa__p{padding:8px 20px}.mesa__p[open]{padding-bottom:20px}
+#porta{font-size:20px;margin-top:22px}#porta a{text-decoration:underline;text-underline-offset:4px}
+.mesa #aviso{position:sticky;bottom:12px;z-index:3}
+@media(max-width:900px){.mesa{grid-template-columns:1fr}}
+@media(max-width:480px){.projeto{padding:16px}
+.etapas li{font-size:0;min-height:46px}.etapas .atual{font-size:14px;white-space:nowrap;display:flex;justify-content:center}.etapas .atual:first-child{justify-content:flex-start}.etapas .atual:last-child{justify-content:flex-end}}
+.mesa[hidden]{display:none}
+.mesa{margin-top:40px}
+.aprovada{margin-top:14px;padding:12px 14px;border-radius:12px;background:#D3F3E1;font-size:15px;line-height:1.4}

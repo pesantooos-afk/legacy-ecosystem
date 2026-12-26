@@ -139,6 +139,18 @@
   escreve(); pintaMini(); rotulos();
   addEventListener('idioma', () => { erro.textContent = ''; abre.textContent = T(menu.hidden ? 'Menu' : 'Fechar'); escreve(); pintaMini(); rotulos(); if (W) mede(); });
 
+  /* ---------- Modelos: setas e arraste ---------- */
+  {
+    const l = $('#modelos-lista'); let x0 = null, andou = 0;
+    $$('[data-passa]').forEach(b => b.addEventListener('click', () => l.scrollBy({ left: b.dataset.passa * l.clientWidth * .7, behavior: calmo ? 'auto' : 'smooth' })));
+    const pontas = () => { $('[data-passa="-1"]').disabled = l.scrollLeft < 8; $('[data-passa="1"]').disabled = l.scrollLeft > l.scrollWidth - l.clientWidth - 8; };
+    l.addEventListener('scroll', pontas, { passive: true }); addEventListener('resize', pontas); addEventListener('load', pontas); pontas();
+    l.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && !e.button) { x0 = e.clientX; andou = 0; } });
+    addEventListener('pointermove', e => { if (x0 === null) return; const d = e.clientX - x0; x0 = e.clientX; andou += Math.abs(d); if (andou > 5) { l.classList.add('puxa'); l.scrollLeft -= d; } });
+    addEventListener('pointerup', () => { if (x0 === null) return; x0 = null; setTimeout(() => { andou = 0; l.classList.remove('puxa'); }, 0); });
+    l.addEventListener('click', e => { if (andou > 5) { e.preventDefault(); e.stopPropagation(); } }, true);
+  }
+
   /* ---------- Entradas ---------- */
   const olho = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('viu'); olho.unobserve(e.target); } }), { threshold: .3 });
   $$('[data-entra],.mp').forEach(e => olho.observe(e));
@@ -242,7 +254,7 @@
   }
 
   /* ---------- Quadro a quadro ---------- */
-  const voo = $('#voo'), flutua = $('#flutua'); let antes = 0, ultimo = scrollY, dir = 0, t0 = 0, linhas = 0;
+  const voo = $('#voo'); let antes = 0, ultimo = scrollY, dir = 0, t0 = 0, linhas = 0;
   G.carregada.then(() => t0 = performance.now());
   function quadro(ms) {
     requestAnimationFrame(quadro);
@@ -254,8 +266,6 @@
     const d = s - ultimo; dir = Math.sign(d) === Math.sign(dir) ? dir + d : d; ultimo = s;
     if (dir > 12 && s > 80) nav.classList.add('some'); else if (dir < -20 || s < 80) nav.classList.remove('some');
     nav.classList.toggle('com-fundo', s > H * .6 && menu.hidden);
-    const pd = $('#servicos').getBoundingClientRect();
-    flutua.classList.toggle('on', s > H * .9 && s < alt.fecho - H * .7 && !(pd.top < H * .7 && pd.bottom > H * .3) && document.activeElement !== campo);
 
     const noite = suave((s - H * .22) / (H * .5)) * (1 - suave((s - alt.fecho + H * .62) / (H * .42)));
     ceu(noite);

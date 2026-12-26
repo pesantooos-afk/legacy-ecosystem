@@ -8,6 +8,11 @@
 <meta name="description" content="A Legacy Ecosystem faz desenvolvimento de sites, planilhas e dashboards e gestão de mídia. Monte seu pedido e receba o orçamento pelo WhatsApp.">
 <meta name="theme-color" content="#1D5BFF">
 <link rel="canonical" href="https://www.legacyecosystem.com.br/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.legacyecosystem.com.br/">
+<link rel="alternate" hreflang="pt-PT" href="https://www.legacyecosystem.com.br/?idioma=pt-PT">
+<link rel="alternate" hreflang="es" href="https://www.legacyecosystem.com.br/?idioma=es">
+<link rel="alternate" hreflang="en" href="https://www.legacyecosystem.com.br/?idioma=en">
+<link rel="alternate" hreflang="x-default" href="https://www.legacyecosystem.com.br/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Legacy Ecosystem | Agência de marketing">
@@ -19,12 +24,12 @@
 <link rel="preload" href="fontes/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <style>html{background:#1D5BFF}</style>
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="css/site.css?v=42b0d862">
-<link rel="stylesheet" href="css/assistente.css?v=80b263e9">
-<link rel="stylesheet" href="css/paginas.css?v=83e7341c">
+<link rel="stylesheet" href="css/site.css?v=1920d896">
+<link rel="stylesheet" href="css/assistente.css?v=464cab11">
+<link rel="stylesheet" href="css/paginas.css?v=351b4754">
 <link rel="stylesheet" href="css/logado.css?v=48c5b040">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ProfessionalService","name":"Legacy Ecosystem","description":"Agência de marketing: desenvolvimento de sites, planilhas e dashboards e gestão de mídia.","url":"https://www.legacyecosystem.com.br/","telephone":"+55 11 91547-3953"}
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"Legacy Ecosystem","description":"Agência de marketing: desenvolvimento de sites, planilhas e dashboards e gestão de mídia.","url":"https://www.legacyecosystem.com.br/","telephone":"+55 11 91547-3953","image":"https://www.legacyecosystem.com.br/img/compartilhar.jpg","areaServed":["BR","PT"],"knowsLanguage":["pt-BR","pt-PT","es","en"],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Planos de site","itemListElement":[{"@type":"Offer","name":"LEGACY LAUNCH","price":"700","priceCurrency":"BRL","url":"https://www.legacyecosystem.com.br/#planos"},{"@type":"Offer","name":"LEGACY GROWTH","price":"1200","priceCurrency":"BRL","url":"https://www.legacyecosystem.com.br/#planos"},{"@type":"Offer","name":"LEGACY SIGNATURE","price":"2000","priceCurrency":"BRL","url":"https://www.legacyecosystem.com.br/#planos"}]}}
 </script>
 </head>
 <body>
@@ -39,8 +44,8 @@
   <nav class="nav__links" aria-label="Principal">
     <a href="#sobre">Sobre nós</a>
     <a href="#servicos">O que fazemos</a>
-    <a href="#marca">Veja sua marca</a>
-    <a class="nav__extra" href="#avaliacoes">Avaliações</a>
+    <a href="#planos">Planos</a>
+    <a class="nav__extra" href="#marca">Veja sua marca</a>
     <details class="sub">
       <summary>Apresentações</summary>
       <div class="sub__lista">
@@ -64,11 +69,12 @@
   <nav aria-label="Menu">
     <a href="#sobre">Sobre nós</a>
     <a href="#servicos">O que fazemos</a>
+    <a href="#planos">Planos</a>
     <a href="#marca">Veja sua marca</a>
     <a href="#avaliacoes">Avaliações</a>
     <a href="#duvidas">Dúvidas</a>
     <a href="#orcamento">Orçamento</a>
-    <a href="conta.html">Criar conta</a>
+    <a href="conta.html">Área do cliente</a>
   </nav>
   <section class="trilho" aria-labelledby="trilho-t">
     <h2 id="trilho-t">Apresentações</h2>
@@ -199,6 +205,21 @@
   </div>
 </section>
 
+<section class="modelos" id="modelos">
+  <div class="topo" data-entra>
+    <h2><span class="linha"><span>Um jeito para</span></span><span class="linha"><span>cada negócio.</span></span></h2>
+    <p>Modelos de demonstração, com empresas fictícias, para você ver como mudamos o desenho conforme o ramo.</p>
+  </div>
+  <ul class="modelos__lista" id="modelos-lista" tabindex="0" aria-label="Modelos de demonstração">
+    <li class="mod"><a href="previa/#saude"><img src="apresentacao/img/note-odonto.webp" width="1282" height="802" alt="" loading="lazy" decoding="async" draggable="false"><b>Clínica</b></a></li>
+    <li class="mod mod--fone"><a href="previa/#beleza"><img src="apresentacao/img/fone-barber.webp" width="441" height="888" alt="" loading="lazy" decoding="async" draggable="false"><b>Barbearia</b></a></li>
+    <li class="mod"><a href="previa/#flores"><img src="apresentacao/img/note-loja.webp" width="1176" height="750" alt="" loading="lazy" decoding="async" draggable="false"><b>Loja</b></a></li>
+    <li class="mod"><a href="previa/#pad"><img src="apresentacao/img/tab-forno.webp" width="892" height="760" alt="" loading="lazy" decoding="async" draggable="false"><b>Pizzaria</b></a></li>
+    <li class="mod"><a href="previa/#casa"><img src="apresentacao/img/note-port.webp" width="1282" height="802" alt="" loading="lazy" decoding="async" draggable="false"><b>Arquitetura</b></a></li>
+  </ul>
+  <div class="modelos__pe"><a class="pilula" href="previa/">Ver prévias por ramo</a><span><button class="redondo" type="button" data-passa="-1" aria-label="Anterior"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4M9.500 4.500 4 10l5.500 5.500"/></svg></button><button class="redondo" type="button" data-passa="1" aria-label="Próximo"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M10.500 4.500 16 10l-5.500 5.500"/></svg></button></span></div>
+</section>
+
 <section class="servicos" id="servicos">
   <div class="topo" data-entra>
     <h2><span class="linha"><span>O que fazemos</span></span></h2>
@@ -229,6 +250,46 @@
   </form>
 </section>
 
+<section class="planos" id="planos">
+  <div class="topo" data-entra>
+    <h2><span class="linha"><span>Planos de site</span></span></h2>
+    <p>O valor aparece antes da conversa. A proposta final vai por escrito, e você só decide depois de ler.</p>
+  </div>
+  <div class="planos__lista">
+    <article class="plano">
+      <h3 translate="no">LEGACY <b>LAUNCH</b></h3>
+      <p class="plano__para">Para quem precisa de um endereço próprio e profissional na internet.</p>
+      <p class="plano__valor"><b>R$ 700</b><span>de implantação</span></p>
+      <p class="plano__mes">+ <b>R$ 200/mês</b></p>
+      <ul><li>Até 4 páginas</li><li>Início, sobre, serviços e contato</li><li>Layout para celular e computador</li><li>WhatsApp, mapa e formulário</li><li>SEO básico e certificado SSL</li><li>1 alteração por mês</li></ul>
+      <dl><div><dt>Prazo</dt><dd>Até 7 dias úteis</dd></div><div><dt>Total nos 3 primeiros meses</dt><dd>R$ 1.300</dd></div></dl>
+      <a class="pilula" href="https://wa.me/5511915473953?text=Oi%21%20Vim%20pelo%20site%20e%20quero%20uma%20proposta%20do%20plano%20LEGACY%20LAUNCH." target="_blank" rel="noopener">Pedir proposta</a>
+    </article>
+    <article class="plano plano--sol">
+      <h3 translate="no">LEGACY <b>GROWTH</b></h3>
+      <p class="plano__para">Para quem quer apresentar serviços ou produtos e receber contatos com contexto.</p>
+      <p class="plano__valor"><b>R$ 1.200</b><span>de implantação</span></p>
+      <p class="plano__mes">+ <b>R$ 300/mês</b></p>
+      <ul><li>Até 8 páginas</li><li>Catálogo com até 30 itens</li><li>Animações e interações</li><li>Pedido montado no site e no WhatsApp</li><li>Formulário personalizado</li><li>Analytics e Search Console</li><li>2 alterações por mês</li></ul>
+      <dl><div><dt>Prazo</dt><dd>10 a 14 dias úteis</dd></div><div><dt>Total nos 3 primeiros meses</dt><dd>R$ 2.100</dd></div></dl>
+      <a class="pilula" href="https://wa.me/5511915473953?text=Oi%21%20Vim%20pelo%20site%20e%20quero%20uma%20proposta%20do%20plano%20LEGACY%20GROWTH." target="_blank" rel="noopener">Pedir proposta</a>
+    </article>
+    <article class="plano">
+      <h3 translate="no">LEGACY <b>SIGNATURE</b></h3>
+      <p class="plano__para">Para quem quer uma experiência digital mais completa.</p>
+      <p class="plano__valor"><b>R$ 2.000</b><span>de implantação</span></p>
+      <p class="plano__mes">+ <b>R$ 450/mês</b></p>
+      <ul><li>Até 12 páginas, design exclusivo</li><li>1 cena em 3D ou animação</li><li>Catálogo com até 80 itens</li><li>Até 2 integrações</li><li>Agendamento ou simulador</li><li>Relatório mensal</li><li>5 alterações e suporte prioritário</li></ul>
+      <dl><div><dt>Prazo</dt><dd>20 a 30 dias úteis</dd></div><div><dt>Total nos 3 primeiros meses</dt><dd>R$ 3.350</dd></div></dl>
+      <a class="pilula" href="https://wa.me/5511915473953?text=Oi%21%20Vim%20pelo%20site%20e%20quero%20uma%20proposta%20do%20plano%20LEGACY%20SIGNATURE." target="_blank" rel="noopener">Pedir proposta</a>
+    </article>
+  </div>
+  <div class="planos__pe">
+    <p>A mensalidade começa quando o site vai ao ar e tem período mínimo de três meses, com multa para quem sai antes. Ela inclui hospedagem, certificado SSL, manutenção e suporte. Registro de domínio, anúncios e produção de fotos ficam fora, salvo acordo.</p>
+    <button class="ver-ap" type="button" data-assistente="escolher">Não sei qual escolher</button>
+  </div>
+</section>
+
 <section class="processo" id="processo">
   <div class="topo" data-entra>
     <h2><span class="linha"><span>Do primeiro oi</span></span><span class="linha"><span>ao resultado no ar.</span></span></h2>
@@ -244,9 +305,11 @@
 <section class="duvidas" id="duvidas">
   <h2>Antes de chamar</h2>
   <div class="duvidas__lista">
-    <details open><summary>Quanto custa?</summary><p>Depende do que você precisa. Marque os serviços, mande o pedido pelo WhatsApp e respondemos com o valor do seu caso.</p></details>
+    <details open><summary>Quanto custa?</summary><p>Sites têm três planos, com o valor na página: implantação uma vez e mensalidade depois. <a href="#planos">Ver os planos</a>. Dashboards e mídia são orçados conforme o que você precisa.</p></details>
     <details><summary>Posso contratar só um serviço?</summary><p>Pode. Site, dashboards e mídia funcionam juntos ou separados.</p></details>
     <details><summary>O que preciso ter para começar?</summary><p>O nome do negócio e o que você vende. Se tiver logo e fotos, melhor. O resto combinamos na conversa.</p></details>
+    <details><summary>E se eu quiser mudar alguma coisa?</summary><p>Na criação, você vê a prévia e pede os ajustes previstos na proposta. Depois que o site vai ao ar, cada plano inclui alterações todo mês.</p></details>
+    <details><summary>Como acompanho o meu projeto?</summary><p>Pela sua conta aqui no site: a etapa em que ele está, a prévia para aprovar e os recados da equipe. <a href="conta.html">Abrir a área do cliente</a>.</p></details>
     <details><summary>Já tenho um site. Dá para melhorar?</summary><p>Mande o link no WhatsApp. Olhamos o que você tem e dizemos se vale ajustar ou refazer.</p></details>
   </div>
 </section>
@@ -278,6 +341,7 @@
     <nav aria-label="Rodapé">
       <a href="#sobre">Sobre nós</a>
       <a href="#servicos">O que fazemos</a>
+      <a href="#planos">Planos</a>
       <a href="#marca">Veja sua marca</a>
       <a href="#processo">Como funciona</a>
       <a href="#avaliacoes">Avaliações</a>
@@ -285,6 +349,7 @@
       <a href="experiencia/">Diagnóstico digital</a>
       <a href="apresentacao/">Apresentação comercial</a>
       <a href="previa/">Prévias de sites</a>
+      <a href="conta.html">Área do cliente</a>
       <a href="#topo">Voltar ao topo</a>
     </nav>
     <p class="rodape__c">© 2026 Legacy Ecosystem</p>
@@ -301,16 +366,15 @@
 
 <dialog class="cheia" id="cheia" aria-label="Mini site em tela cheia"></dialog>
 
-<a class="flutua" id="flutua" data-zap href="https://wa.me/5511915473953" target="_blank" rel="noopener" aria-label="Pedir orçamento no WhatsApp">Orçamento</a>
 
-<script src="js/idiomas.js?v=f5ff72ca" defer></script>
+<script src="js/idiomas.js?v=c91f4374" defer></script>
 <script src="js/config.js?v=23b8266d" defer></script>
 <script src="js/privacidade.js?v=b4e23c5d" defer></script>
 <script src="js/terra.js?v=28893d1a" defer></script>
 <script src="js/lenis.min.js?v=306f7b6d" defer></script>
 <script src="js/globo.js?v=4dc65967" defer></script>
-<script src="js/site.js?v=8c078101" defer></script>
+<script src="js/site.js?v=a2740d72" defer></script>
 <script src="js/logado.js?v=25bf4ea7" defer></script>
-<script src="js/assistente.js?v=b075c2a8" defer></script>
+<script src="js/assistente.js?v=dd3ff210" defer></script>
 </body>
 </html>

@@ -10,9 +10,10 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="img/icone.svg" type="image/svg+xml">
 <style>html{background:#05070C}</style>
-<link rel="stylesheet" href="css/site.css?v=42b0d862">
-<link rel="stylesheet" href="css/assistente.css?v=80b263e9">
-<link rel="stylesheet" href="css/paginas.css?v=83e7341c">
+<link rel="stylesheet" href="css/site.css?v=1920d896">
+<link rel="stylesheet" href="css/assistente.css?v=464cab11">
+<link rel="stylesheet" href="css/projeto.css?v=405640a1">
+<link rel="stylesheet" href="css/paginas.css?v=351b4754">
 </head>
 <body class="pagina" style="--ceu:#05070C;--ceu-tinta:var(--creme)">
 <a class="pular" href="#conteudo">Ir para o conteúdo</a>
@@ -21,7 +22,8 @@
 <main id="conteudo" class="conta">
 <div class="conta__fala">
   <h1>Sua conta</h1>
-  <p>Fique em contato com a agência e escolha se quer receber novidades. Pedimos só e-mail, celular e senha.</p>
+  <p class="so-fora">Acompanhe seu projeto, aprove a prévia e fale com a equipe num lugar só. Para criar a conta, pedimos e-mail, celular e senha.</p>
+  <p class="so-dentro">Aqui ficam o andamento do seu projeto, os recados da equipe e os seus dados.</p>
   <p>Você pode corrigir, baixar ou excluir tudo quando quiser.</p>
 </div>
 <div class="cartao">
@@ -57,6 +59,9 @@
   </fieldset></form>
   <div class="vista" id="painel" hidden>
     <div class="perfil__topo"><span class="rosto" id="p-rosto" aria-hidden="true">?</span><h2 id="p-oi">Seus dados</h2></div>
+    <p id="p-equipe" hidden><a class="pilula" href="equipe.html">Abrir o painel da equipe</a></p>
+    <section id="projetos" aria-label="Seus projetos"></section>
+    <details class="meus" id="meus"><summary>Seus dados</summary>
     <p>Conte um pouco sobre você, se quiser. O site usa isso para chamar você pelo apelido e já preencher a amostra e o pedido.</p>
     <form id="dados" novalidate>
       <label class="rot">Como quer ser chamado? <small>(opcional)</small><input type="text" name="apelido" id="p-apelido" maxlength="24" autocomplete="nickname" placeholder="Nome ou apelido"></label>
@@ -68,6 +73,7 @@
       <label class="marca-ok"><input type="checkbox" name="novidades" id="p-novidades"><span>Quero receber novidades por e-mail ou WhatsApp.</span></label>
       <button class="pilula" type="submit">Salvar</button>
     </form>
+    </details>
     <div class="acoes"><a class="liso" href="index.html#orcamento">Pedir orçamento</a><button class="liso" type="button" id="baixar">Baixar meus dados</button><button class="liso" type="button" data-vai="nova">Trocar senha</button><button class="liso" type="button" id="sair">Sair</button><button class="liso" type="button" id="excluir">Excluir conta</button></div>
     <div id="confirma" hidden><p><b>Excluir a conta e todos os dados?</b> Não dá para desfazer.</p><button class="liso" type="button" id="exc-sim">Excluir para sempre</button><button class="liso" type="button" id="exc-nao">Manter conta</button></div>
   </div>
@@ -83,10 +89,11 @@
     <p data-empresa="razaoSocial"></p><p data-empresa="cnpj">CNPJ <b></b></p><p data-empresa="endereco"></p><p data-empresa="email"></p>
   </div>
 </footer>
-<script src="js/idiomas.js?v=f5ff72ca"></script>
+<script src="js/idiomas.js?v=c91f4374"></script>
 <script src="js/config.js?v=23b8266d"></script>
 <script src="js/privacidade.js?v=b4e23c5d"></script>
 <script src="js/supabase.js?v=4ec3b7e8"></script>
-<script src="js/conta.js?v=f92c26bf"></script>
+<script src="js/projeto.js?v=7de20a55"></script>
+<script src="js/conta.js?v=9b4a7921"></script>
 </body>
 </html>
