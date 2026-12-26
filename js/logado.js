@@ -7,7 +7,7 @@
     recado = sessionStorage.getItem('nexus-recado') || ''; sessionStorage.removeItem('nexus-recado');
   } catch {}
   if (!email) return;
-  const links = [...document.querySelectorAll('.nav__conta,.menu a[href="conta.html"]')], rotula = () => links.forEach(a => { a.textContent = T('Minha conta'); a.href = 'conta.html'; });
+  const links = [...document.querySelectorAll('.nav__conta,.menu a[href="conta.html"]')], rotula = () => links.forEach(a => { a.textContent = T(a.className === 'nav__conta' && innerWidth < 800 ? 'Conta' : 'Minha conta'); a.href = 'conta.html'; });
   rotula(); addEventListener('idioma', rotula);
   const titulo = { criar: 'Conta criada!', entrar: 'Você entrou.' }[recado]; if (!titulo) return;
   const c = document.createElement('div'); c.className = 'recado'; c.setAttribute('role', 'status');
