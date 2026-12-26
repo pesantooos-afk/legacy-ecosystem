@@ -11,6 +11,7 @@
 <link rel="icon" href="img/icone.svg" type="image/svg+xml">
 <style>html{background:#05070C}</style>
 <link rel="stylesheet" href="css/site.css?v=42b0d862">
+<link rel="stylesheet" href="css/assistente.css?v=80b263e9">
 <link rel="stylesheet" href="css/paginas.css?v=83e7341c">
 </head>
 <body class="pagina" style="--ceu:#05070C;--ceu-tinta:var(--creme)">
@@ -55,9 +56,14 @@
     <button class="pilula" type="submit">Salvar senha</button>
   </fieldset></form>
   <div class="vista" id="painel" hidden>
-    <h2>Seus dados</h2>
+    <div class="perfil__topo"><span class="rosto" id="p-rosto" aria-hidden="true">?</span><h2 id="p-oi">Seus dados</h2></div>
+    <p>Conte um pouco sobre você, se quiser. O site usa isso para chamar você pelo apelido e já preencher a amostra e o pedido.</p>
     <form id="dados" novalidate>
-      <p>E-mail: <b id="p-email"></b></p>
+      <label class="rot">Como quer ser chamado? <small>(opcional)</small><input type="text" name="apelido" id="p-apelido" maxlength="24" autocomplete="nickname" placeholder="Nome ou apelido"></label>
+      <fieldset><legend class="rot">Cor do seu perfil</legend><div class="tons"><label><input type="radio" name="cor" value="azul" aria-label="Azul"><span class="rosto" data-cor="azul" aria-hidden="true"></span></label><label><input type="radio" name="cor" value="roxo" aria-label="Roxo"><span class="rosto" data-cor="roxo" aria-hidden="true"></span></label><label><input type="radio" name="cor" value="rosa" aria-label="Rosa"><span class="rosto" data-cor="rosa" aria-hidden="true"></span></label><label><input type="radio" name="cor" value="amarelo" aria-label="Amarelo"><span class="rosto" data-cor="amarelo" aria-hidden="true"></span></label><label><input type="radio" name="cor" value="verde" aria-label="Verde"><span class="rosto" data-cor="verde" aria-hidden="true"></span></label></div></fieldset>
+      <label class="rot">Nome do seu negócio <small>(opcional)</small><input type="text" name="negocio" id="p-negocio" maxlength="32" autocomplete="organization"></label>
+      <label class="rot">Seu ramo <small>(opcional)</small><select name="ramo" id="p-ramo"><option value="">Prefiro não dizer</option><option value="loja">Loja</option><option value="restaurante">Restaurante</option><option value="imobiliária">Imobiliária</option><option value="clínica">Clínica</option><option value="prestação de serviços">Serviços</option></select></label>
+      <p style="margin-top:22px">E-mail: <b id="p-email"></b></p>
       <label class="rot">Celular com DDD<input type="tel" name="telefone" id="p-tel" autocomplete="tel-national" inputmode="tel"></label>
       <label class="marca-ok"><input type="checkbox" name="novidades" id="p-novidades"><span>Quero receber novidades por e-mail ou WhatsApp.</span></label>
       <button class="pilula" type="submit">Salvar</button>
@@ -77,10 +83,10 @@
     <p data-empresa="razaoSocial"></p><p data-empresa="cnpj">CNPJ <b></b></p><p data-empresa="endereco"></p><p data-empresa="email"></p>
   </div>
 </footer>
-<script src="js/idiomas.js?v=0fcd48e4"></script>
-<script src="js/config.js?v=567c0bad"></script>
+<script src="js/idiomas.js?v=f5ff72ca"></script>
+<script src="js/config.js?v=23b8266d"></script>
 <script src="js/privacidade.js?v=b4e23c5d"></script>
 <script src="js/supabase.js?v=4ec3b7e8"></script>
-<script src="js/conta.js?v=415c203a"></script>
+<script src="js/conta.js?v=f92c26bf"></script>
 </body>
 </html>

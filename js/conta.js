@@ -42,24 +42,32 @@
   $('#nova').addEventListener('submit', e => { e.preventDefault(); const f = e.target; if (!senhaOk(f.senha)) return; ocupado(f, async () => { ou(await db.auth.updateUser({ password: f.senha.value })); f.reset(); trocando = false; await painel(); aviso('Senha trocada.'); }); });
 
   let trocando = false, perfil, usuario;
+  // cópia no aparelho, para a página inicial saudar e preencher sem esperar o banco
+  const guardaPerfil = () => { try { const { apelido, negocio, ramo, cor } = perfil; localStorage.setItem('legacy-perfil', JSON.stringify({ apelido, negocio, ramo, cor })); } catch {} };
+  const saudacao = () => { const n = perfil && perfil.apelido; $('#p-oi').textContent = n ? T('Oi, {x}!', n) : T('Seus dados'); $('#p-rosto').textContent = n ? [...n][0] : '?'; $('#p-rosto').dataset.cor = perfil && perfil.cor || 'azul'; };
+  addEventListener('idioma', saudacao);
+  $$('[name=cor]').forEach(i => i.addEventListener('change', () => { $('#p-rosto').dataset.cor = i.value; }));
+  $('#p-apelido').addEventListener('input', e => { const v = e.target.value.trim(); $('#p-rosto').textContent = v ? [...v][0] : '?'; });
   async function painel() {
     const { data: { session } } = await db.auth.getSession(); if (!session) return daHash();
     usuario = session.user; perfil = ou(await db.from('perfis').select('*').eq('id', usuario.id).single());
-    $('#p-email').textContent = usuario.email; $('#p-tel').value = mascara(perfil.telefone); $('#p-novidades').checked = perfil.novidades; mostra('painel');
+    guardaPerfil(); saudacao(); $('#p-apelido').value = perfil.apelido || ''; $('#p-negocio').value = perfil.negocio || ''; $('#p-ramo').value = perfil.ramo || ''; $(`[name=cor][value=${perfil.cor || 'azul'}]`).checked = true; $('#p-email').textContent = usuario.email; $('#p-tel').value = mascara(perfil.telefone); $('#p-novidades').checked = perfil.novidades; mostra('painel');
   }
   // quem acabou de criar a conta ou entrar volta para a página inicial, que mostra a confirmação (js/logado.js)
   let enviou = ''; ['criar', 'entrar'].forEach(id => $('#' + id).addEventListener('submit', () => enviou = id));
-  const inicio = () => { try { if (!localStorage.getItem('nexus-conta')) return painel(); sessionStorage.setItem('nexus-recado', enviou); } catch { return painel(); } location.replace('./'); };
+  const inicio = async () => {
+    try { const { data: { session } } = await db.auth.getSession(); perfil = ou(await db.from('perfis').select('*').eq('id', session.user.id).single()); guardaPerfil(); } catch {}
+    try { if (!localStorage.getItem('nexus-conta')) return painel(); sessionStorage.setItem('nexus-recado', enviou); } catch { return painel(); } location.replace('./'); };
   // o cliente do Supabase não pode ser chamado dentro do próprio aviso de sessão
   db.auth.onAuthStateChange((ev, s) => setTimeout(() => {
     if (ev === 'PASSWORD_RECOVERY') { trocando = true; mostra('nova'); }
-    else if (ev === 'SIGNED_OUT') daHash();
+    else if (ev === 'SIGNED_OUT') { try { localStorage.removeItem('legacy-perfil'); } catch {} daHash(); }
     else if (s && !trocando && (ev === 'SIGNED_IN' || ev === 'INITIAL_SESSION') && $('#painel').hidden) Promise.resolve(ev === 'SIGNED_IN' && enviou ? inicio() : painel()).catch(e => aviso(texto(e), true));
   }));
-  $('#dados').addEventListener('submit', e => { e.preventDefault(); const f = e.target; if (!telOk(f.telefone)) return; ocupado(f, async () => { ou(await db.from('perfis').update({ telefone: '55' + so(f.telefone.value), novidades: f.novidades.checked }).eq('id', usuario.id)); aviso('Dados salvos.'); }); });
+  $('#dados').addEventListener('submit', e => { e.preventDefault(); const f = e.target; if (!telOk(f.telefone)) return; ocupado(f, async () => { const limpa = v => v.trim().replace(/[<>]/g, '') || null, novo = { apelido: limpa(f.apelido.value), negocio: limpa(f.negocio.value), ramo: f.ramo.value || null, cor: f.cor.value || null }; ou(await db.from('perfis').update({ ...novo, telefone: '55' + so(f.telefone.value), novidades: f.novidades.checked }).eq('id', usuario.id)); Object.assign(perfil, novo); guardaPerfil(); saudacao(); aviso('Dados salvos.'); }); });
   $('#sair').addEventListener('click', () => db.auth.signOut());
   $('#baixar').addEventListener('click', e => ocupado(e.target, async () => {
-    const aceites = ou(await db.from('aceites').select('documento,versao,aceito_em,como')), p = ou(await db.from('perfis').select('telefone,novidades,novidades_em,criado_em').single());
+    const aceites = ou(await db.from('aceites').select('documento,versao,aceito_em,como')), p = ou(await db.from('perfis').select('apelido,negocio,ramo,cor,telefone,novidades,novidades_em,criado_em').single());
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ email: usuario.email, ...p, aceites }, null, 2)], { type: 'application/json' })); a.download = 'meus-dados-legacy-ecosystem.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   }));
   $('#excluir').addEventListener('click', () => { $('#confirma').hidden = false; $('#confirma button').focus(); });

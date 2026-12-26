@@ -17,5 +17,5 @@ window.NEXUS = {
   metaPixel: '',       // só números
 
   // Mude a data sempre que alterar os Termos ou a Política: ela fica registrada em cada aceite
-  versaoTermos: '2026-12-25'
+  versaoTermos: '2026-12-26'
 };

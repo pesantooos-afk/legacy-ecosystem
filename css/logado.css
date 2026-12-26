@@ -8,3 +8,4 @@
 @media(max-width:800px){.recado{top:76px;width:calc(100vw - 32px)}.recado p{flex:1}}
 @media(prefers-reduced-motion:reduce){.recado{transition:none}}
 @media(max-width:360px){.nav__fim{gap:12px}.nav__conta{font-size:14px}.nav__menu{padding:0 14px}}
+.recado p a{display:flex;align-items:center;min-height:40px;font-weight:640;text-decoration:underline;text-underline-offset:4px}
