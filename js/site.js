@@ -1,7 +1,8 @@
 /* Legacy Ecosystem: rolagem, amostra da marca e pedido de orçamento. */
 (() => {
-  const WHATSAPP = '5511913029599'; // só números, com 55 e DDD
+  const WHATSAPP = '5511915473953'; // só números, com 55 e DDD
 
+  const T = window.IDIOMA ? IDIOMA.T : (s, x) => x === undefined ? s : s.replace('{x}', () => x); // textos: js/idiomas.js
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const raiz = document.documentElement, G = window.NexusGlobo;
   const calmo = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -47,10 +48,10 @@
   const limpo = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
   const guarda = (k, v) => { try { v === undefined ? 0 : sessionStorage.setItem('nexus-' + k, v); return sessionStorage.getItem('nexus-' + k) || ''; } catch { return ''; } };
   function mostraNome() {
-    const v = campo.value.trim(), nome = v || 'Sua marca', slug = limpo(nome) || 'suamarca';
-    espelho.textContent = campo.value || 'Sua marca';
+    const v = campo.value.trim(), nome = v || T('Sua marca'), slug = limpo(v) || T('suamarca');
+    espelho.textContent = campo.value || T('Sua marca');
     $$('[data-nome]').forEach(e => e.textContent = nome);
-    $$('[data-slug]').forEach(e => e.textContent = slug + '.com.br');
+    $$('[data-slug]').forEach(e => e.textContent = slug + T('.com.br'));
     $$('[data-arroba]').forEach(e => e.textContent = '@' + slug);
     linha.style.fontSize = '';
     const larg = espelho.offsetWidth, cabe = linha.clientWidth * .95, fs = parseFloat(getComputedStyle(linha).fontSize);
@@ -84,18 +85,18 @@
   const desenho = i => `<svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="98"/><path d="${IC[i]}"/></svg>`;
   let ramo = '', tela = { p: 'inicio' };
   function pintaMini(foco) {
-    const r = RAMOS[ramo || 'loja'], n = html(campo.value.trim() || 'Sua marca'), it = r.itens[tela.i];
-    const volta = '<button type="button" class="ms__volta" data-ir="inicio">Voltar ao início</button>';
+    const r = RAMOS[ramo || 'loja'], n = html(campo.value.trim() || T('Sua marca')), it = r.itens[tela.i];
+    const volta = '<button type="button" class="ms__volta" data-ir="inicio">' + T('Voltar ao início') + '</button>';
     const corpo = {
-      inicio: () => `<div class="ms__capa"><p class="ms__t">${n}. ${r.titulo}</p><button type="button" class="ms__b" data-ir="contato">${r.botao}</button>${desenho(r.itens[0][2])}</div>
-        <div class="ms__bloco" data-parte="lista"><h4>${r.lista}</h4><div class="ms__cards">${r.itens.map((x, i) => `<button type="button" data-ir="item" data-i="${i}"><span class="ms__foto">${desenho(x[2])}</span><b>${x[0]}</b><span>${x[1]}</span></button>`).join('')}</div></div>
-        <div class="ms__bloco ms__sobre" data-parte="sobre"><h4>Sobre</h4><p>Este é o espaço para contar a história de ${n}: quem faz, como trabalha e por que o cliente volta.</p></div>
-        <div class="ms__bloco ms__fim"><h4>Vamos conversar?</h4><button type="button" class="ms__b" data-ir="contato">${r.botao}</button></div>`,
-      item: () => `<div class="ms__bloco">${volta}<div class="ms__ficha"><div class="ms__foto">${desenho(it[2])}</div><div><h4>${it[0]}</h4><p class="ms__preco">${it[1]}</p><p>${r.texto}</p><button type="button" class="ms__b" data-ir="contato" data-i="${tela.i}">${r.botao}</button></div></div></div>`,
-      contato: () => `<div class="ms__bloco">${volta}<h4>${r.botao}</h4>${it ? `<p>Sobre: <b>${it[0]}</b></p>` : ''}<form class="ms__form" autocomplete="off"><label>Nome<input type="text" name="n" maxlength="40" placeholder="Nome do cliente"></label><label>O que você precisa?<input type="text" name="q" maxlength="80" placeholder="Escreva aqui"></label><button class="ms__b">Enviar</button></form></div>`,
-      pronto: () => `<div class="ms__bloco">${volta}<h4>Pedido enviado!</h4><p class="ms__ok">No site de verdade, esta mensagem chegaria agora no WhatsApp de ${n}. Aqui é só uma amostra: nada foi enviado.</p></div>`
+      inicio: () => `<div class="ms__capa"><p class="ms__t">${n}. ${T(r.titulo)}</p><button type="button" class="ms__b" data-ir="contato">${T(r.botao)}</button>${desenho(r.itens[0][2])}</div>
+        <div class="ms__bloco" data-parte="lista"><h4>${T(r.lista)}</h4><div class="ms__cards">${r.itens.map((x, i) => `<button type="button" data-ir="item" data-i="${i}"><span class="ms__foto">${desenho(x[2])}</span><b>${T(x[0])}</b><span>${T(x[1])}</span></button>`).join('')}</div></div>
+        <div class="ms__bloco ms__sobre" data-parte="sobre"><h4>${T('Sobre')}</h4><p>${T('Este é o espaço para contar a história de {x}: quem faz, como trabalha e por que o cliente volta.', n)}</p></div>
+        <div class="ms__bloco ms__fim"><h4>${T('Vamos conversar?')}</h4><button type="button" class="ms__b" data-ir="contato">${T(r.botao)}</button></div>`,
+      item: () => `<div class="ms__bloco">${volta}<div class="ms__ficha"><div class="ms__foto">${desenho(it[2])}</div><div><h4>${T(it[0])}</h4><p class="ms__preco">${T(it[1])}</p><p>${T(r.texto)}</p><button type="button" class="ms__b" data-ir="contato" data-i="${tela.i}">${T(r.botao)}</button></div></div></div>`,
+      contato: () => `<div class="ms__bloco">${volta}<h4>${T(r.botao)}</h4>${it ? `<p>${T('Sobre:')} <b>${T(it[0])}</b></p>` : ''}<form class="ms__form" autocomplete="off"><label>${T('Nome')}<input type="text" name="n" maxlength="40" placeholder="${T('Nome do cliente')}"></label><label>${T('O que você precisa?')}<input type="text" name="q" maxlength="80" placeholder="${T('Escreva aqui')}"></label><button class="ms__b">${T('Enviar')}</button></form></div>`,
+      pronto: () => `<div class="ms__bloco">${volta}<h4>${T('Pedido enviado!')}</h4><p class="ms__ok">${T('No site de verdade, esta mensagem chegaria agora no WhatsApp de {x}. Aqui é só uma amostra: nada foi enviado.', n)}</p></div>`
     }[tela.p]();
-    mini.innerHTML = `<div class="ms__nav"><button type="button" class="ms__nome" data-ir="inicio">${n}</button><button type="button" data-ir="inicio" data-ate="lista">${r.menu}</button><button type="button" data-ir="inicio" data-ate="sobre">Sobre</button><button type="button" data-ir="contato">Contato</button></div>${corpo}`;
+    mini.innerHTML = `<div class="ms__nav"><button type="button" class="ms__nome" data-ir="inicio">${n}</button><button type="button" data-ir="inicio" data-ate="lista">${T(r.menu)}</button><button type="button" data-ir="inicio" data-ate="sobre">${T('Sobre')}</button><button type="button" data-ir="contato">${T('Contato')}</button></div>${corpo}`;
     if (foco) mini.focus({ preventScroll: true });
   }
   mini.addEventListener('click', e => {
@@ -105,35 +106,38 @@
     mini.scrollTop = 0; if (parte) mini.scrollTo({ top: parte.offsetTop - mini.firstChild.offsetHeight, behavior: calmo ? 'auto' : 'smooth' });
   });
   mini.addEventListener('submit', e => { e.preventDefault(); tela = { p: 'pronto' }; pintaMini(true); mini.scrollTop = 0; });
+  const rotulos = () => $$('[data-r]').forEach(e => e.textContent = T(RAMOS[ramo || 'loja'][e.dataset.r]));
   const cheia = $('#cheia'), miniTela = $('#mini-tela');
   $('#mini-abre').addEventListener('click', () => { cheia.style.cssText = $('#amostras').style.cssText; cheia.append(miniTela); cheia.showModal(); mini.scrollTop = 0; if (lenis) lenis.stop(); });
   $('#mini-fecha').addEventListener('click', () => cheia.close());
   cheia.addEventListener('close', () => { $('#mini-casa').prepend(miniTela); if (lenis) lenis.start(); });
   $$('.ramos input').forEach(i => i.addEventListener('change', () => {
-    ramo = i.value; $$('[data-r]').forEach(e => e.textContent = RAMOS[ramo][e.dataset.r]);
+    ramo = i.value; rotulos();
     tela = { p: 'inicio' }; mini.scrollTop = 0; pintaMini(); escreve();
   }));
 
   /* ---------- Pedido ---------- */
   const pessoa = $('#nome-pessoa'), detalhe = $('#detalhe'), itens = $$('#lista input'), enviar = $('#enviar'), erro = $('#erro');
-  const junta = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' e ' + a[a.length - 1];
+  const BR = { oi: 'Oi!', sou: n => `Aqui é ${n}. `, e: ' e ', s: itens.map(i => i.value), r: {}, pede: 'Vim pelo site e quero um orçamento', de: ' de ', para: ' para ', d: ' O que quero resolver: ' };
+  const junta = (a, e) => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + e + a[a.length - 1];
   function escreve() {
-    const quer = itens.filter(i => i.checked).map(i => i.value);
-    const m = campo.value.trim(), n = pessoa.value.trim(), d = detalhe.value.trim();
-    const texto = `Oi! ${n ? `Aqui é ${n}. ` : ''}Vim pelo site e quero um orçamento${quer.length ? ' de ' + junta(quer) : ''}${m ? ` para ${m}` : ''}${ramo ? (m ? ` (${ramo})` : ` para ${ramo}`) : ''}.${d ? ` O que quero resolver: ${d}` : ''}`;
+    const M = window.IDIOMA ? IDIOMA.mensagem : BR, quer = itens.map((i, k) => i.checked && M.s[k]).filter(Boolean);
+    const m = campo.value.trim(), n = pessoa.value.trim(), d = detalhe.value.trim(), r = ramo && (M.r[ramo] || ramo);
+    const texto = `${M.oi} ${n ? M.sou(n) : ''}${M.pede}${quer.length ? M.de + junta(quer, M.e) : ''}${m ? M.para + m : ''}${r ? (m ? ` (${r})` : (M.paraRamo || {})[ramo] || M.para + r) : ''}.${d ? M.d + d : ''}`;
     $('#balao').textContent = texto; enviar.href = zap(texto);
     if (quer.length) erro.textContent = '';
-    $$('[data-zap]').forEach(a => a.href = zap(m ? `Oi! Vim pelo site e quero um orçamento para ${m}.` : 'Oi! Vim pelo site e quero um orçamento.'));
+    $$('[data-zap]').forEach(a => a.href = zap(`${M.oi} ${M.pede}${m ? M.para + m : ''}.`));
   }
   pessoa.value = guarda('pessoa'); detalhe.value = guarda('detalhe');
   pessoa.addEventListener('input', () => { guarda('pessoa', pessoa.value); escreve(); });
   detalhe.addEventListener('input', () => { guarda('detalhe', detalhe.value); escreve(); });
   itens.forEach(i => i.addEventListener('change', escreve));
   enviar.addEventListener('click', e => {
-    if (!itens.some(i => i.checked)) { e.preventDefault(); erro.textContent = 'Marque pelo menos um serviço na lista acima.'; itens[0].focus(); }
+    if (!itens.some(i => i.checked)) { e.preventDefault(); erro.textContent = T('Marque pelo menos um serviço na lista acima.'); itens[0].focus(); }
   });
   $('#orcamento').addEventListener('submit', e => { e.preventDefault(); enviar.click(); });
-  escreve(); pintaMini();
+  escreve(); pintaMini(); rotulos();
+  addEventListener('idioma', () => { erro.textContent = ''; abre.textContent = T(menu.hidden ? 'Menu' : 'Fechar'); escreve(); pintaMini(); rotulos(); if (W) mede(); });
 
   /* ---------- Entradas ---------- */
   const olho = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('viu'); olho.unobserve(e.target); } }), { threshold: .3 });
@@ -164,7 +168,7 @@
 
   /* ---------- Menu ---------- */
   const menu = $('#menu'), abre = $('#abre'), nav = $('#nav');
-  const alterna = v => { menu.hidden = !v; abre.setAttribute('aria-expanded', v); abre.textContent = v ? 'Fechar' : 'Menu'; document.body.style.overflow = v ? 'hidden' : ''; nav.style.color = v ? 'var(--creme)' : ''; nav.classList.toggle('aberto', v); if (lenis) v ? lenis.stop() : lenis.start(); };
+  const alterna = v => { menu.hidden = !v; abre.setAttribute('aria-expanded', v); abre.textContent = T(v ? 'Fechar' : 'Menu'); document.body.style.overflow = v ? 'hidden' : ''; nav.style.color = v ? 'var(--creme)' : ''; nav.classList.toggle('aberto', v); if (lenis) v ? lenis.stop() : lenis.start(); };
   abre.addEventListener('click', () => alterna(menu.hidden));
   menu.addEventListener('click', e => { if (e.target.closest('a') && !menu.hidden) alterna(false); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { alterna(false); abre.focus(); } });

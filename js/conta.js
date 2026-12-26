@@ -1,13 +1,15 @@
 /* Conta do cliente: e-mail, celular e senha. A senha vai direto para o Supabase Auth, que guarda só o hash. */
 (() => {
-  const C = window.NEXUS || {}, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const T = window.IDIOMA ? IDIOMA.T : s => s, C = window.NEXUS || {}, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const ligado = !!(C.supabaseUrl && C.supabaseChave && window.supabase && (C.dominios || []).includes(location.hostname));
-  const aviso = (t, erro) => { const a = $('#aviso'); a.textContent = t || ''; a.classList.toggle('mau', !!erro); if (t) a.scrollIntoView({ block: 'nearest' }); };
+  const aviso = (t, erro) => { const a = $('#aviso'); a.textContent = t ? T(t) : ''; a.classList.toggle('mau', !!erro); if (t) a.scrollIntoView({ block: 'nearest' }); };
   const mostra = id => { $$('.vista').forEach(v => v.hidden = v.id !== id); $$('.abas a').forEach(a => a.toggleAttribute('aria-current', a.hash === '#' + id)); $('.abas').hidden = !['criar', 'entrar'].includes(id); aviso(''); };
   const daHash = () => mostra(location.hash === '#entrar' ? 'entrar' : 'criar');
   $$('.abas a,[data-vai]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const id = a.dataset.vai || a.hash.slice(1); history.replaceState(null, '', '#' + id); mostra(id); }));
   daHash();
-  $$('[data-olho]').forEach(b => b.addEventListener('click', () => { const i = b.parentNode.querySelector('input'), v = i.type === 'password'; i.type = v ? 'text' : 'password'; b.textContent = v ? 'Esconder' : 'Mostrar'; b.setAttribute('aria-pressed', v); }));
+  $$('[data-olho]').forEach(b => b.addEventListener('click', () => { const i = b.parentNode.querySelector('input'), v = i.type === 'password'; i.type = v ? 'text' : 'password'; b.textContent = T(v ? 'Esconder' : 'Mostrar'); b.setAttribute('aria-pressed', v); }));
+
+  addEventListener('idioma', () => { aviso(''); $$('[data-olho]').forEach(b => b.textContent = T(b.getAttribute('aria-pressed') === 'true' ? 'Esconder' : 'Mostrar')); });
 
   const so = s => s.replace(/\D/g, '');
   const mascara = s => { let d = so(s); if (d.length > 11 && d.startsWith('55')) d = d.slice(2); d = d.slice(0, 11); return d.length < 3 ? d : `(${d.slice(0, 2)}) ` + (d.length < 7 ? d.slice(2) : d.length < 11 ? d.slice(2, 6) + '-' + d.slice(6) : d.slice(2, 7) + '-' + d.slice(7)); };
@@ -45,10 +47,10 @@
     usuario = session.user; perfil = ou(await db.from('perfis').select('*').eq('id', usuario.id).single());
     $('#p-email').textContent = usuario.email; $('#p-tel').value = mascara(perfil.telefone); $('#p-novidades').checked = perfil.novidades; mostra('painel');
   }
-  // o cliente do Supabase não pode ser chamado dentro do próprio aviso de sessão
   // quem acabou de criar a conta ou entrar volta para a página inicial, que mostra a confirmação (js/logado.js)
   let enviou = ''; ['criar', 'entrar'].forEach(id => $('#' + id).addEventListener('submit', () => enviou = id));
   const inicio = () => { try { if (!localStorage.getItem('nexus-conta')) return painel(); sessionStorage.setItem('nexus-recado', enviou); } catch { return painel(); } location.replace('./'); };
+  // o cliente do Supabase não pode ser chamado dentro do próprio aviso de sessão
   db.auth.onAuthStateChange((ev, s) => setTimeout(() => {
     if (ev === 'PASSWORD_RECOVERY') { trocando = true; mostra('nova'); }
     else if (ev === 'SIGNED_OUT') daHash();
