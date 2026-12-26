@@ -168,7 +168,7 @@
 
   /* ---------- Menu ---------- */
   const menu = $('#menu'), abre = $('#abre'), nav = $('#nav');
-  const alterna = v => { menu.hidden = !v; abre.setAttribute('aria-expanded', v); abre.textContent = T(v ? 'Fechar' : 'Menu'); document.body.style.overflow = v ? 'hidden' : ''; nav.style.color = v ? 'var(--creme)' : ''; nav.classList.toggle('aberto', v); if (lenis) v ? lenis.stop() : lenis.start(); };
+  const alterna = v => { menu.hidden = !v; abre.setAttribute('aria-expanded', v); abre.textContent = T(v ? 'Fechar' : 'Menu'); document.body.style.overflow = v ? 'hidden' : ''; nav.style.color = v ? 'var(--creme)' : ''; nav.classList.toggle('aberto', v); raiz.classList.toggle('menu-aberto', v); if (v) { menu.scrollTop = 0; trilho.scrollLeft = 0; } if (lenis) v ? lenis.stop() : lenis.start(); };
   abre.addEventListener('click', () => alterna(menu.hidden));
   // submenu "Apresentações" do topo: fecha ao escolher, ao clicar fora e no Esc
   const sub = $('.nav__links .sub');
@@ -176,6 +176,36 @@
   addEventListener('keydown', e => { if (e.key === 'Escape' && sub.open) { sub.open = false; $('summary', sub).focus(); } });
   menu.addEventListener('click', e => { if (e.target.closest('a') && !menu.hidden) alterna(false); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { alterna(false); abre.focus(); } });
+  // cartelas das apresentações: arrastam com o mouse (com embalo), inclinam com o movimento e seguem o ponteiro
+  const trilho = $('#trilho');
+  {
+  let pega = null, embalo = 0, antes = 0, incl = 0, vivo = false;
+  const gira = () => {
+    if (!pega && Math.abs(embalo) > .3) { trilho.scrollLeft -= embalo; embalo *= .94; } else if (!pega) embalo = 0;
+    const s = trilho.scrollLeft; incl = mix(incl, lim((s - antes) * .9, -14, 14), .22); antes = s;
+    trilho.style.setProperty('--incl', incl.toFixed(2) + 'deg');
+    vivo = !menu.hidden && (pega || embalo || Math.abs(incl) > .05); if (vivo) requestAnimationFrame(gira);
+  };
+  const acorda = () => { if (!vivo && !calmo) { vivo = true; requestAnimationFrame(gira); } };
+  trilho.addEventListener('scroll', acorda, { passive: true });
+  trilho.addEventListener('pointerdown', e => { embalo = 0; if (e.pointerType === 'mouse' && !e.button) pega = { x: e.clientX, de: 0 }; });
+  addEventListener('pointermove', e => {
+    if (!pega) return; const d = e.clientX - pega.x; pega.x = e.clientX; pega.de += Math.abs(d);
+    if (pega.de > 5) { trilho.classList.add('puxa'); trilho.scrollLeft -= d; embalo = calmo ? 0 : mix(embalo, d, .6); acorda(); }
+  });
+  const solta = () => { if (!pega) return; const m = pega.de > 5; pega = null; trilho.classList.remove('puxa'); if (m) { trilho.dataset.mexeu = 1; setTimeout(() => delete trilho.dataset.mexeu, 0); acorda(); } };
+  addEventListener('pointerup', solta); addEventListener('pointercancel', solta);
+  trilho.addEventListener('click', e => { if (trilho.dataset.mexeu) { e.preventDefault(); e.stopPropagation(); } }, true);
+  trilho.addEventListener('focusin', e => e.target.scrollIntoView({ inline: 'nearest', block: 'nearest' }));
+  if (!calmo) {
+    $$('.cartela').forEach(c => {
+      c.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const b = c.getBoundingClientRect(); c.style.setProperty('--rx', ((.5 - (e.clientY - b.top) / b.height) * 12).toFixed(1) + 'deg'); c.style.setProperty('--ry', (((e.clientX - b.left) / b.width - .5) * 14).toFixed(1) + 'deg'); });
+      c.addEventListener('pointerleave', () => { c.style.removeProperty('--rx'); c.style.removeProperty('--ry'); });
+    });
+    const luz = $('.menu__luz'), segue = e => { luz.style.translate = `${e.clientX}px ${e.clientY}px`; };
+    menu.addEventListener('pointermove', segue, { passive: true }); menu.addEventListener('pointerdown', segue, { passive: true });
+  }
+  }
   if (!calmo && window.Lenis) lenis = new Lenis({ lerp: .11 });
   $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
     const alvo = $(a.getAttribute('href')); if (!alvo) return; e.preventDefault(); if (!menu.hidden) alterna(false);

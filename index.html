@@ -43,9 +43,9 @@
     <details class="sub">
       <summary>Apresentações</summary>
       <div class="sub__lista">
-        <a href="experiencia/">Diagnóstico digital</a>
-        <a href="apresentacao/">Apresentação comercial</a>
-        <a href="previa/">Prévias de sites</a>
+        <a class="cartela" href="experiencia/" draggable="false"><img src="img/menu/diagnostico.webp" width="560" height="350" alt="" loading="lazy" draggable="false"><b>Diagnóstico digital</b><span>Veja o que falta na sua empresa</span></a>
+        <a class="cartela" href="apresentacao/" draggable="false"><img src="img/menu/apresentacao.webp" width="560" height="350" alt="" loading="lazy" draggable="false"><b>Apresentação comercial</b><span>Planos, preços e exemplos</span></a>
+        <a class="cartela" href="previa/" draggable="false"><img src="img/menu/previas.webp" width="560" height="350" alt="" loading="lazy" draggable="false"><b>Prévias de sites</b><span>100 lojas, dois modelos de cada</span></a>
       </div>
     </details>
   </nav>
@@ -58,7 +58,8 @@
   </div>
 </header>
 
-<div class="menu" id="menu" hidden>
+<div class="menu" id="menu" data-lenis-prevent hidden>
+  <i class="menu__luz" aria-hidden="true"></i>
   <nav aria-label="Menu">
     <a href="#sobre">Sobre nós</a>
     <a href="#servicos">O que fazemos</a>
@@ -66,16 +67,16 @@
     <a href="#avaliacoes">Avaliações</a>
     <a href="#duvidas">Dúvidas</a>
     <a href="#orcamento">Orçamento</a>
-    <details class="sub">
-      <summary>Apresentações</summary>
-      <div class="sub__lista">
-        <a href="experiencia/">Diagnóstico digital</a>
-        <a href="apresentacao/">Apresentação comercial</a>
-        <a href="previa/">Prévias de sites</a>
-      </div>
-    </details>
     <a href="conta.html">Criar conta</a>
   </nav>
+  <section class="trilho" aria-labelledby="trilho-t">
+    <h2 id="trilho-t">Apresentações</h2>
+    <div class="trilho__lista" id="trilho">
+      <a class="cartela" href="experiencia/" draggable="false"><img src="img/menu/diagnostico.webp" width="560" height="350" alt="" loading="lazy" draggable="false"><b>Diagnóstico digital</b><span>Veja o que falta na sua empresa</span></a>
+      <a class="cartela" href="apresentacao/" draggable="false"><img src="img/menu/apresentacao.webp" width="560" height="350" alt="" loading="lazy" draggable="false"><b>Apresentação comercial</b><span>Planos, preços e exemplos</span></a>
+      <a class="cartela" href="previa/" draggable="false"><img src="img/menu/previas.webp" width="560" height="350" alt="" loading="lazy" draggable="false"><b>Prévias de sites</b><span>100 lojas, dois modelos de cada</span></a>
+    </div>
+  </section>
   <a class="pilula" data-zap href="https://wa.me/5511915473953" target="_blank" rel="noopener">Chamar no WhatsApp</a>
 </div>
 

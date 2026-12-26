@@ -77,7 +77,6 @@ html[lang=pt-BR] .traducao,html[lang=pt-PT] .traducao--av{display:none}
 @media(max-width:385px){.nav .nav__marca{font-size:16px}.nav__fim{gap:8px}.nav .nav__menu{padding:0 12px}}
 .ver-ap{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;font-weight:620;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
 .ver{display:flex;flex-wrap:wrap;gap:4px 32px;grid-column:1/-1}
-.menu nav a{font-size:clamp(29px,8.4vw,42px)}
 
 /* submenu "Apresentações" */
 .sub summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:flex-start;gap:.45em;min-height:0;border:0;padding:0;font-weight:inherit}
@@ -88,13 +87,7 @@ html[lang=pt-BR] .traducao,html[lang=pt-PT] .traducao--av{display:none}
 .nav__links .sub{position:relative}
 .nav__links .sub summary{padding:10px 0}
 .nav__links .sub__lista{position:absolute;top:calc(100% + 6px);left:-18px;min-width:240px;padding:8px;border-radius:16px;background:#0A1124;color:#F5F7FF;border:1px solid #ffffff24;box-shadow:0 18px 50px #0007}
-.nav__links .sub__lista a{display:flex;align-items:center;min-height:46px;padding:0 14px;border-radius:10px;background:none}
-@media(hover:hover){.nav__links .sub__lista a:hover{background:#ffffff17}}
 @media(max-width:1600px){.nav__links .nav__extra{display:none}}
-.menu .sub summary{font-size:clamp(29px,8.4vw,42px);font-weight:560;font-stretch:118%;letter-spacing:-.03em;line-height:1.4}
-.menu .sub__lista{margin:4px 0 12px;padding-left:18px;border-left:2px solid #3570FF}
-.menu nav .sub__lista a{font-size:clamp(20px,5.6vw,26px);letter-spacing:-.015em;line-height:1.3;padding:9px 0}
-
 /* catálogo de prévias */
 .previas__lead{font-size:clamp(19px,1.6vw,24px);line-height:1.45;max-width:34em;margin-top:22px}
 .previas__aviso{max-width:44em;margin-top:14px;color:var(--creme-2);font-size:16px;line-height:1.5}
@@ -113,3 +106,33 @@ html[lang=pt-BR] .traducao,html[lang=pt-PT] .traducao--av{display:none}
 .pv div a{min-height:44px;display:flex;align-items:center;font-weight:600;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}
 .previas__fim{margin-top:64px}
 @media(max-width:620px){.filtros{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(var(--m)*-1);padding-inline:var(--m);scrollbar-width:none}.filtros button{flex:none}}
+
+/* cartelas das apresentações: menu do celular e submenu do topo */
+.cartela{display:block;color:var(--creme);text-align:left;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.cartela img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;border-radius:14px;margin-bottom:11px;transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(calc(var(--ry,0deg) + var(--incl,0deg)));transition:transform .25s var(--sai);box-shadow:0 10px 26px #0006}
+.cartela b{display:block;font-size:17px;font-weight:620;font-stretch:106%;line-height:1.25}
+.cartela span{display:block;font-size:14px;line-height:1.35;color:var(--creme-2);margin-top:3px}
+.nav__links .sub__lista{display:grid;grid-template-columns:repeat(3,212px);gap:18px;padding:18px;left:-200px}
+.nav__links .cartela{background:none;padding:0;white-space:normal}
+.nav__links .sub[open] .sub__lista{animation:desce .4s var(--sai)}
+@keyframes desce{from{opacity:0;translate:0 -10px}}
+.menu{overflow:hidden auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-top:96px;gap:26px;justify-content:flex-start}
+.menu>*{position:relative;flex:none}
+.menu .pilula{margin-top:auto}
+.menu nav a{font-size:clamp(27px,7.6vw,42px);line-height:1.36;transition:translate .35s var(--sai),color .35s}
+.menu nav a:active{translate:12px 0;color:#7FA5FF}
+@media(hover:hover){.menu nav a:hover{translate:12px 0;color:#7FA5FF}}
+.menu .menu__luz{position:fixed;left:-240px;top:-240px;width:480px;height:480px;border-radius:50%;background:radial-gradient(closest-side,#2F6BFF66,#2F6BFF00);translate:70vw 30vh;transition:translate .7s var(--sai);pointer-events:none}
+.trilho h2{font-size:15px;font-weight:560;letter-spacing:0;color:var(--creme-2);margin-bottom:12px}
+.trilho__lista{display:flex;gap:16px;margin-inline:calc(var(--m)*-1);padding:4px var(--m) 8px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;cursor:grab}
+.trilho__lista::-webkit-scrollbar{display:none}
+.trilho__lista.puxa{cursor:grabbing}
+.trilho__lista.puxa .cartela{pointer-events:none}
+.trilho .cartela{flex:none;width:min(64vw,270px)}
+.menu-aberto .cookies{display:none}
+.menu:not([hidden]) nav a,.menu:not([hidden]) .cartela{animation:sobe .6s var(--sai) backwards}
+@keyframes sobe{from{opacity:0;translate:0 26px}}
+.menu nav a:nth-child(2){animation-delay:.04s}.menu nav a:nth-child(3){animation-delay:.08s}.menu nav a:nth-child(4){animation-delay:.12s}.menu nav a:nth-child(5){animation-delay:.16s}.menu nav a:nth-child(6){animation-delay:.2s}.menu nav a:nth-child(7){animation-delay:.24s}
+.menu .cartela{animation-delay:.22s!important}.menu .cartela:nth-child(2){animation-delay:.29s!important}.menu .cartela:nth-child(3){animation-delay:.36s!important}
+@media(prefers-reduced-motion:reduce){.menu *,.sub__lista{animation:none!important;transition:none!important}}
+.nav.aberto::before{opacity:1;background:linear-gradient(#060A14 72%,#060A1400);backdrop-filter:none}
