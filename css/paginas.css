@@ -75,3 +75,4 @@ html[lang=pt-BR] .traducao,html[lang=pt-PT] .traducao--av{display:none}
 @media(max-width:800px){.nav__fim{gap:14px}}
 @media(max-width:420px){.idioma{font-size:14px;gap:5px}.nav__fim{gap:10px}.nav .nav__menu{padding:0 15px}.pagina header{gap:12px}}
 @media(max-width:385px){.nav .nav__marca{font-size:16px}.nav__fim{gap:8px}.nav .nav__menu{padding:0 12px}}
+.ver-ap{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;font-weight:620;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}

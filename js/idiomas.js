@@ -27,7 +27,7 @@
     ['Orçamento', '', 'Presupuesto', 'Get a quote'],
     ['Como funciona', '', 'Cómo funciona', 'How it works'],
     ['Voltar ao topo', '', 'Volver arriba', 'Back to top'],
-    ['Entrar', '', 'Entrar', 'Sign in'],
+    ['Entrar', '', 'Entrar', 'Sign in'], ['Apresentação', '', 'Presentación', 'Presentation'], ['Ver apresentação, planos e preços', '', 'Ver presentación, planes y precios', 'See presentation, plans and prices'],
     ['Minha conta', 'A minha conta', 'Mi cuenta', 'My account'], ['Conta criada!', '', '¡Cuenta creada!', 'Account created!'], ['Você entrou.', 'Sessão iniciada.', 'Has iniciado sesión.', 'You are signed in.'],
     ['Você já está na sua conta: {x}', 'Já está na sua conta: {x}', 'Ya estás en tu cuenta: {x}', 'You are now in your account: {x}'], ['Sua conta: {x}', 'A sua conta: {x}', 'Tu cuenta: {x}', 'Your account: {x}'], ['Fechar aviso', '', 'Cerrar aviso', 'Close notice'],
     ['Criar conta', '', 'Crear cuenta', 'Create account'],
