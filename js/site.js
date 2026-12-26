@@ -170,6 +170,10 @@
   const menu = $('#menu'), abre = $('#abre'), nav = $('#nav');
   const alterna = v => { menu.hidden = !v; abre.setAttribute('aria-expanded', v); abre.textContent = T(v ? 'Fechar' : 'Menu'); document.body.style.overflow = v ? 'hidden' : ''; nav.style.color = v ? 'var(--creme)' : ''; nav.classList.toggle('aberto', v); if (lenis) v ? lenis.stop() : lenis.start(); };
   abre.addEventListener('click', () => alterna(menu.hidden));
+  // submenu "Apresentações" do topo: fecha ao escolher, ao clicar fora e no Esc
+  const sub = $('.nav__links .sub');
+  addEventListener('click', e => { if (sub.open && (!sub.contains(e.target) || e.target.closest('a'))) sub.open = false; });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && sub.open) { sub.open = false; $('summary', sub).focus(); } });
   menu.addEventListener('click', e => { if (e.target.closest('a') && !menu.hidden) alterna(false); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { alterna(false); abre.focus(); } });
   if (!calmo && window.Lenis) lenis = new Lenis({ lerp: .11 });
